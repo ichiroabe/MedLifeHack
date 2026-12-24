@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:medlifehack/main.dart';
 import 'package:medlifehack/models/medicine.dart';
+import 'package:medlifehack/screens/import_review_screen.dart';
+import 'package:medlifehack/services/gemini_service.dart';
 import 'package:medlifehack/services/med_store.dart';
+import 'package:medlifehack/services/medicine_import.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -19,9 +23,12 @@ void main() {
     addTearDown(tester.platformDispatcher.clearAllTestValues);
     addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues(saved);
+    FlutterSecureStorage.setMockInitialValues({});
     prefs = await SharedPreferences.getInstance();
     store = MedStore(prefs);
-    await tester.pumpWidget(MedLifeHackApp(store: store));
+    await tester.pumpWidget(
+      MedLifeHackApp(store: store, gemini: GeminiService()),
+    );
   }
 
   const med = Medicine(id: 'm', name: 'テスト薬', intervalMinutes: 360);
@@ -112,5 +119,66 @@ void main() {
     await start(tester, saved: {'medlifehack.data.v1': '{broken'});
     expect(store.medicines, isEmpty);
     expect(prefs.getString('medlifehack.data.broken'), '{broken');
+  });
+
+  testWidgets('APIキーが無ければ設定へ案内し、登録すると取り込みに進める', (tester) async {
+    await start(tester);
+    await tester.tap(find.text('お薬手帳の写真から取り込む'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('設定を開く'));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.widgetWithText(TextField, 'Gemini API キー'),
+      'key',
+    );
+    await tester.tap(find.text('保存'));
+    await tester.pumpAndSettle();
+    expect(find.text('送信して読み取る'), findsOneWidget);
+    expect(await GeminiService().getApiKey(), 'key');
+  });
+
+  testWidgets('重複は承認した項目だけ上書きし、新規は間隔の入力を求める', (tester) async {
+    await start(tester);
+    await store.saveMedicine(med);
+    tester
+        .state<NavigatorState>(find.byType(Navigator))
+        .push(
+          MaterialPageRoute<bool>(
+            builder: (_) => ImportReviewScreen(
+              store: store,
+              found: const [
+                ImportedMedicine(
+                  name: 'テスト薬',
+                  doseLabel: '2錠',
+                  intervalMinutes: 480,
+                ),
+                ImportedMedicine(name: '新しい薬', maxPer24h: 3),
+              ],
+            ),
+          ),
+        );
+    await tester.pumpAndSettle();
+    expect(find.text('今: 6時間\n写真: 8時間'), findsOneWidget);
+    await tester.tap(find.text('1回の量'));
+    await tester.pump();
+
+    final apply = find.text('取り込む');
+    await tester.ensureVisible(apply);
+    await tester.tap(apply);
+    await tester.pumpAndSettle();
+    expect(find.text('1分以上にしてください'), findsOneWidget);
+    expect(store.medicines, hasLength(1));
+
+    await tester.enterText(find.widgetWithText(TextFormField, '間隔（時間）'), '5');
+    await tester.ensureVisible(apply);
+    await tester.tap(apply);
+    await tester.pumpAndSettle();
+    final [updated, added] = store.medicines;
+    expect(updated.id, 'm');
+    expect(updated.doseLabel, '2錠');
+    expect(updated.intervalMinutes, 360); // 承認していないので元のまま
+    expect(added.name, '新しい薬');
+    expect(added.intervalMinutes, 300);
+    expect(added.maxPer24h, 3);
   });
 }

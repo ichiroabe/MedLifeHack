@@ -475,6 +475,264 @@ abstract class AppLocalizations {
   /// In ja, this message translates to:
   /// **'{m}分'**
   String durMinutes(int m);
+
+  /// No description provided for @settings.
+  ///
+  /// In ja, this message translates to:
+  /// **'設定'**
+  String get settings;
+
+  /// No description provided for @addManually.
+  ///
+  /// In ja, this message translates to:
+  /// **'手で入力'**
+  String get addManually;
+
+  /// No description provided for @importFromPhoto.
+  ///
+  /// In ja, this message translates to:
+  /// **'お薬手帳の写真から取り込む'**
+  String get importFromPhoto;
+
+  /// No description provided for @fieldUsage.
+  ///
+  /// In ja, this message translates to:
+  /// **'用法（任意）'**
+  String get fieldUsage;
+
+  /// No description provided for @fieldUsageHint.
+  ///
+  /// In ja, this message translates to:
+  /// **'例: 1日3回 毎食後'**
+  String get fieldUsageHint;
+
+  /// No description provided for @aiSettings.
+  ///
+  /// In ja, this message translates to:
+  /// **'AI（Gemini）'**
+  String get aiSettings;
+
+  /// No description provided for @aiSettingsBody.
+  ///
+  /// In ja, this message translates to:
+  /// **'お薬手帳の写真の読み取りに使います。使わない場合は設定不要です。'**
+  String get aiSettingsBody;
+
+  /// No description provided for @apiKey.
+  ///
+  /// In ja, this message translates to:
+  /// **'Gemini API キー'**
+  String get apiKey;
+
+  /// No description provided for @apiKeyHelp.
+  ///
+  /// In ja, this message translates to:
+  /// **'Google AI Studio（aistudio.google.com）で取得できます。この端末内に暗号化して保存します。空にして保存すると削除されます。'**
+  String get apiKeyHelp;
+
+  /// No description provided for @showKey.
+  ///
+  /// In ja, this message translates to:
+  /// **'キーを表示'**
+  String get showKey;
+
+  /// No description provided for @hideKey.
+  ///
+  /// In ja, this message translates to:
+  /// **'キーを隠す'**
+  String get hideKey;
+
+  /// No description provided for @model.
+  ///
+  /// In ja, this message translates to:
+  /// **'モデル名'**
+  String get model;
+
+  /// No description provided for @fetchModels.
+  ///
+  /// In ja, this message translates to:
+  /// **'使えるモデルの一覧から選ぶ'**
+  String get fetchModels;
+
+  /// No description provided for @settingsSaved.
+  ///
+  /// In ja, this message translates to:
+  /// **'設定を保存しました'**
+  String get settingsSaved;
+
+  /// No description provided for @noApiKey.
+  ///
+  /// In ja, this message translates to:
+  /// **'先に設定画面で Gemini API キーを登録してください'**
+  String get noApiKey;
+
+  /// No description provided for @openSettings.
+  ///
+  /// In ja, this message translates to:
+  /// **'設定を開く'**
+  String get openSettings;
+
+  /// No description provided for @importPrivacy.
+  ///
+  /// In ja, this message translates to:
+  /// **'写真は Google の Gemini API に送信されます。無料枠では、送った内容が Google の製品改善に使われ、人が確認することがあります。Google は無料枠に個人情報や機微な情報を送らないよう求めているため、有料枠の API キーをおすすめします。氏名・生年月日などは写さないでください。'**
+  String get importPrivacy;
+
+  /// No description provided for @takePhoto.
+  ///
+  /// In ja, this message translates to:
+  /// **'撮影'**
+  String get takePhoto;
+
+  /// No description provided for @pickPhotos.
+  ///
+  /// In ja, this message translates to:
+  /// **'写真を選ぶ'**
+  String get pickPhotos;
+
+  /// No description provided for @removePhoto.
+  ///
+  /// In ja, this message translates to:
+  /// **'写真を外す'**
+  String get removePhoto;
+
+  /// No description provided for @analyze.
+  ///
+  /// In ja, this message translates to:
+  /// **'送信して読み取る'**
+  String get analyze;
+
+  /// No description provided for @analyzing.
+  ///
+  /// In ja, this message translates to:
+  /// **'読み取っています…'**
+  String get analyzing;
+
+  /// No description provided for @importFailed.
+  ///
+  /// In ja, this message translates to:
+  /// **'読み取れませんでした'**
+  String get importFailed;
+
+  /// No description provided for @cannotPick.
+  ///
+  /// In ja, this message translates to:
+  /// **'写真を取得できませんでした'**
+  String get cannotPick;
+
+  /// No description provided for @noMedicineFound.
+  ///
+  /// In ja, this message translates to:
+  /// **'写真から薬を見つけられませんでした。明るい場所で、文字がはっきり写るように撮り直してください。'**
+  String get noMedicineFound;
+
+  /// No description provided for @reviewNote.
+  ///
+  /// In ja, this message translates to:
+  /// **'AI の読み取りは間違うことがあります。必ずお薬手帳の実物と見比べてください。'**
+  String get reviewNote;
+
+  /// No description provided for @importTarget.
+  ///
+  /// In ja, this message translates to:
+  /// **'取り込み先'**
+  String get importTarget;
+
+  /// No description provided for @targetNew.
+  ///
+  /// In ja, this message translates to:
+  /// **'新しい薬として追加'**
+  String get targetNew;
+
+  /// No description provided for @targetExisting.
+  ///
+  /// In ja, this message translates to:
+  /// **'登録済み: {name}'**
+  String targetExisting(String name);
+
+  /// No description provided for @approveChanges.
+  ///
+  /// In ja, this message translates to:
+  /// **'上書きする項目にチェックしてください'**
+  String get approveChanges;
+
+  /// No description provided for @noChanges.
+  ///
+  /// In ja, this message translates to:
+  /// **'登録内容と同じです。変更はありません。'**
+  String get noChanges;
+
+  /// No description provided for @currentValue.
+  ///
+  /// In ja, this message translates to:
+  /// **'今: {value}'**
+  String currentValue(String value);
+
+  /// No description provided for @newValue.
+  ///
+  /// In ja, this message translates to:
+  /// **'写真: {value}'**
+  String newValue(String value);
+
+  /// No description provided for @notSet.
+  ///
+  /// In ja, this message translates to:
+  /// **'未設定'**
+  String get notSet;
+
+  /// No description provided for @labelName.
+  ///
+  /// In ja, this message translates to:
+  /// **'薬の名前'**
+  String get labelName;
+
+  /// No description provided for @labelDose.
+  ///
+  /// In ja, this message translates to:
+  /// **'1回の量'**
+  String get labelDose;
+
+  /// No description provided for @labelUsage.
+  ///
+  /// In ja, this message translates to:
+  /// **'用法'**
+  String get labelUsage;
+
+  /// No description provided for @labelInterval.
+  ///
+  /// In ja, this message translates to:
+  /// **'間隔'**
+  String get labelInterval;
+
+  /// No description provided for @labelMax.
+  ///
+  /// In ja, this message translates to:
+  /// **'24時間の上限回数'**
+  String get labelMax;
+
+  /// No description provided for @intervalMissing.
+  ///
+  /// In ja, this message translates to:
+  /// **'写真に投与間隔の記載がありません。医師や薬剤師の指示を確認して入力してください。'**
+  String get intervalMissing;
+
+  /// No description provided for @applyImport.
+  ///
+  /// In ja, this message translates to:
+  /// **'取り込む'**
+  String get applyImport;
+
+  /// No description provided for @nothingSelected.
+  ///
+  /// In ja, this message translates to:
+  /// **'取り込む項目が選ばれていません'**
+  String get nothingSelected;
+
+  /// No description provided for @imported.
+  ///
+  /// In ja, this message translates to:
+  /// **'追加 {added}件、更新 {updated}件'**
+  String imported(int added, int updated);
 }
 
 class _AppLocalizationsDelegate

@@ -6,19 +6,24 @@ import 'l10n/app_localizations.dart';
 import 'screens/history_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/stats_screen.dart';
+import 'services/gemini_service.dart';
 import 'services/med_store.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   runApp(
-    MedLifeHackApp(store: MedStore(await SharedPreferences.getInstance())),
+    MedLifeHackApp(
+      store: MedStore(await SharedPreferences.getInstance()),
+      gemini: GeminiService(),
+    ),
   );
 }
 
 class MedLifeHackApp extends StatelessWidget {
-  const MedLifeHackApp({super.key, required this.store});
+  const MedLifeHackApp({super.key, required this.store, required this.gemini});
 
   final MedStore store;
+  final GeminiService gemini;
 
   ThemeData _theme(Brightness brightness) => ThemeData(
     colorScheme: ColorScheme.fromSeed(
@@ -40,14 +45,15 @@ class MedLifeHackApp extends StatelessWidget {
     ],
     // 先頭が既定。日本語・英語以外の端末では日本語で表示する
     supportedLocales: const [Locale('ja'), Locale('en')],
-    home: MainShell(store: store),
+    home: MainShell(store: store, gemini: gemini),
   );
 }
 
 class MainShell extends StatefulWidget {
-  const MainShell({super.key, required this.store});
+  const MainShell({super.key, required this.store, required this.gemini});
 
   final MedStore store;
+  final GeminiService gemini;
 
   @override
   State<MainShell> createState() => _MainShellState();
@@ -63,7 +69,7 @@ class _MainShellState extends State<MainShell> {
       listenable: widget.store,
       builder: (context, _) => Scaffold(
         body: switch (_index) {
-          0 => HomeScreen(store: widget.store),
+          0 => HomeScreen(store: widget.store, gemini: widget.gemini),
           1 => HistoryScreen(store: widget.store),
           _ => StatsScreen(store: widget.store),
         },

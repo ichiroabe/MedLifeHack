@@ -6,15 +6,19 @@ import '../dialogs/pick_past_time.dart';
 import '../l10n/app_localizations.dart';
 import '../models/medicine.dart';
 import '../services/format.dart';
+import '../services/gemini_service.dart';
 import '../services/med_store.dart';
 import '../widgets/medicine_card.dart';
 import 'medicine_edit_screen.dart';
+import 'medicine_import_screen.dart';
+import 'settings_screen.dart';
 
 /// 薬ごとの投与 OK / NG と残り時間を出し、投与を記録する画面。
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key, required this.store});
+  const HomeScreen({super.key, required this.store, required this.gemini});
 
   final MedStore store;
+  final GeminiService gemini;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -41,6 +45,21 @@ class _HomeScreenState extends State<HomeScreen> {
     MaterialPageRoute<void>(
       builder: (_) =>
           MedicineEditScreen(store: widget.store, medicine: medicine),
+    ),
+  );
+
+  void _import() => Navigator.push(
+    context,
+    MaterialPageRoute<void>(
+      builder: (_) =>
+          MedicineImportScreen(store: widget.store, gemini: widget.gemini),
+    ),
+  );
+
+  void _settings() => Navigator.push(
+    context,
+    MaterialPageRoute<void>(
+      builder: (_) => SettingsScreen(gemini: widget.gemini),
     ),
   );
 
@@ -114,11 +133,20 @@ class _HomeScreenState extends State<HomeScreen> {
         title: const Text('MedLifeHack'),
         actions: [
           if (medicines.isNotEmpty)
-            IconButton(
-              onPressed: _edit,
+            PopupMenuButton<VoidCallback>(
               tooltip: l.addMedicine,
               icon: const Icon(Icons.add),
+              onSelected: (action) => action(),
+              itemBuilder: (_) => [
+                PopupMenuItem(value: _edit, child: Text(l.addManually)),
+                PopupMenuItem(value: _import, child: Text(l.importFromPhoto)),
+              ],
             ),
+          IconButton(
+            onPressed: _settings,
+            tooltip: l.settings,
+            icon: const Icon(Icons.settings_outlined),
+          ),
         ],
       ),
       body: medicines.isEmpty
@@ -134,6 +162,12 @@ class _HomeScreenState extends State<HomeScreen> {
                       onPressed: _edit,
                       icon: const Icon(Icons.add),
                       label: Text(l.addMedicine),
+                    ),
+                    const SizedBox(height: 8),
+                    OutlinedButton.icon(
+                      onPressed: _import,
+                      icon: const Icon(Icons.photo_camera_outlined),
+                      label: Text(l.importFromPhoto),
                     ),
                   ],
                 ),

@@ -1,4 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- お薬手帳の写真を Gemini API で読み取るときだけ使う。
+         撮影は標準カメラアプリに任せるため CAMERA 権限は宣言しない。 -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="MedLifeHack"
         android:name="${applicationName}"

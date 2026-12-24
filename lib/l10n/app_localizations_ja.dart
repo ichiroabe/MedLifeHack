@@ -227,4 +227,144 @@ class AppLocalizationsJa extends AppLocalizations {
   String durMinutes(int m) {
     return '$m分';
   }
+
+  @override
+  String get settings => '設定';
+
+  @override
+  String get addManually => '手で入力';
+
+  @override
+  String get importFromPhoto => 'お薬手帳の写真から取り込む';
+
+  @override
+  String get fieldUsage => '用法（任意）';
+
+  @override
+  String get fieldUsageHint => '例: 1日3回 毎食後';
+
+  @override
+  String get aiSettings => 'AI（Gemini）';
+
+  @override
+  String get aiSettingsBody => 'お薬手帳の写真の読み取りに使います。使わない場合は設定不要です。';
+
+  @override
+  String get apiKey => 'Gemini API キー';
+
+  @override
+  String get apiKeyHelp =>
+      'Google AI Studio（aistudio.google.com）で取得できます。この端末内に暗号化して保存します。空にして保存すると削除されます。';
+
+  @override
+  String get showKey => 'キーを表示';
+
+  @override
+  String get hideKey => 'キーを隠す';
+
+  @override
+  String get model => 'モデル名';
+
+  @override
+  String get fetchModels => '使えるモデルの一覧から選ぶ';
+
+  @override
+  String get settingsSaved => '設定を保存しました';
+
+  @override
+  String get noApiKey => '先に設定画面で Gemini API キーを登録してください';
+
+  @override
+  String get openSettings => '設定を開く';
+
+  @override
+  String get importPrivacy =>
+      '写真は Google の Gemini API に送信されます。無料枠では、送った内容が Google の製品改善に使われ、人が確認することがあります。Google は無料枠に個人情報や機微な情報を送らないよう求めているため、有料枠の API キーをおすすめします。氏名・生年月日などは写さないでください。';
+
+  @override
+  String get takePhoto => '撮影';
+
+  @override
+  String get pickPhotos => '写真を選ぶ';
+
+  @override
+  String get removePhoto => '写真を外す';
+
+  @override
+  String get analyze => '送信して読み取る';
+
+  @override
+  String get analyzing => '読み取っています…';
+
+  @override
+  String get importFailed => '読み取れませんでした';
+
+  @override
+  String get cannotPick => '写真を取得できませんでした';
+
+  @override
+  String get noMedicineFound =>
+      '写真から薬を見つけられませんでした。明るい場所で、文字がはっきり写るように撮り直してください。';
+
+  @override
+  String get reviewNote => 'AI の読み取りは間違うことがあります。必ずお薬手帳の実物と見比べてください。';
+
+  @override
+  String get importTarget => '取り込み先';
+
+  @override
+  String get targetNew => '新しい薬として追加';
+
+  @override
+  String targetExisting(String name) {
+    return '登録済み: $name';
+  }
+
+  @override
+  String get approveChanges => '上書きする項目にチェックしてください';
+
+  @override
+  String get noChanges => '登録内容と同じです。変更はありません。';
+
+  @override
+  String currentValue(String value) {
+    return '今: $value';
+  }
+
+  @override
+  String newValue(String value) {
+    return '写真: $value';
+  }
+
+  @override
+  String get notSet => '未設定';
+
+  @override
+  String get labelName => '薬の名前';
+
+  @override
+  String get labelDose => '1回の量';
+
+  @override
+  String get labelUsage => '用法';
+
+  @override
+  String get labelInterval => '間隔';
+
+  @override
+  String get labelMax => '24時間の上限回数';
+
+  @override
+  String get intervalMissing => '写真に投与間隔の記載がありません。医師や薬剤師の指示を確認して入力してください。';
+
+  @override
+  String get applyImport => '取り込む';
+
+  @override
+  String get nothingSelected => '取り込む項目が選ばれていません';
+
+  @override
+  String imported(int added, int updated) {
+    return '追加 $added件、更新 $updated件';
+  }
 }

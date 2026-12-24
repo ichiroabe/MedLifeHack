@@ -32,6 +32,7 @@ class MedicineCard extends StatelessWidget {
     final subtitle = [
       if (medicine.doseLabel.isNotEmpty) medicine.doseLabel,
       l.intervalInfo(formatDuration(l, medicine.interval)),
+      if (medicine.usage.isNotEmpty) medicine.usage,
     ].join(' ・ ');
 
     return Card(

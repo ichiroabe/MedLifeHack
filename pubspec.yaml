@@ -3,7 +3,7 @@ description: "MedLifeHack - 薬の投与時刻を記録し、次に投与でき�
 publish_to: 'none'
 
 # この version を上げて main に push すると、CI が v タグと Release を自動で作る。
-version: 1.0.0+1
+version: 1.1.0+2
 
 environment:
   sdk: ^3.10.4
@@ -18,6 +18,9 @@ dependencies:
   shared_preferences: ^2.3.3
   uuid: ^4.5.1
   intl: ^0.20.2
+  http: ^1.2.2
+  image_picker: ^1.1.2
+  flutter_secure_storage: ^11.2.0
 
 dev_dependencies:
   flutter_test:

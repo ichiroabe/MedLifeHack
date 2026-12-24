@@ -227,4 +227,147 @@ class AppLocalizationsEn extends AppLocalizations {
   String durMinutes(int m) {
     return '${m}m';
   }
+
+  @override
+  String get settings => 'Settings';
+
+  @override
+  String get addManually => 'Enter manually';
+
+  @override
+  String get importFromPhoto => 'Import from a photo';
+
+  @override
+  String get fieldUsage => 'Directions (optional)';
+
+  @override
+  String get fieldUsageHint => 'e.g. 3 times a day after meals';
+
+  @override
+  String get aiSettings => 'AI (Gemini)';
+
+  @override
+  String get aiSettingsBody =>
+      'Used to read photos of your medication record. Not needed otherwise.';
+
+  @override
+  String get apiKey => 'Gemini API key';
+
+  @override
+  String get apiKeyHelp =>
+      'Get one from Google AI Studio (aistudio.google.com). It is stored encrypted on this device. Save an empty value to delete it.';
+
+  @override
+  String get showKey => 'Show key';
+
+  @override
+  String get hideKey => 'Hide key';
+
+  @override
+  String get model => 'Model';
+
+  @override
+  String get fetchModels => 'Choose from available models';
+
+  @override
+  String get settingsSaved => 'Settings saved';
+
+  @override
+  String get noApiKey => 'Register a Gemini API key in Settings first';
+
+  @override
+  String get openSettings => 'Open settings';
+
+  @override
+  String get importPrivacy =>
+      'Photos are sent to the Google Gemini API. On the free tier, Google may use them to improve its products and people may review them, and Google asks you not to submit personal or sensitive information. A paid-tier API key is recommended. Keep names and birth dates out of the photo.';
+
+  @override
+  String get takePhoto => 'Camera';
+
+  @override
+  String get pickPhotos => 'Gallery';
+
+  @override
+  String get removePhoto => 'Remove photo';
+
+  @override
+  String get analyze => 'Send and read';
+
+  @override
+  String get analyzing => 'Reading…';
+
+  @override
+  String get importFailed => 'Could not read the photo';
+
+  @override
+  String get cannotPick => 'Could not get the photo';
+
+  @override
+  String get noMedicineFound =>
+      'No medicines found. Try again in good light with the text in focus.';
+
+  @override
+  String get reviewNote =>
+      'AI can misread. Always compare with the original record.';
+
+  @override
+  String get importTarget => 'Import as';
+
+  @override
+  String get targetNew => 'New medicine';
+
+  @override
+  String targetExisting(String name) {
+    return 'Existing: $name';
+  }
+
+  @override
+  String get approveChanges => 'Check the items to overwrite';
+
+  @override
+  String get noChanges => 'Same as registered. Nothing to change.';
+
+  @override
+  String currentValue(String value) {
+    return 'Now: $value';
+  }
+
+  @override
+  String newValue(String value) {
+    return 'Photo: $value';
+  }
+
+  @override
+  String get notSet => 'Not set';
+
+  @override
+  String get labelName => 'Medicine name';
+
+  @override
+  String get labelDose => 'Amount per dose';
+
+  @override
+  String get labelUsage => 'Directions';
+
+  @override
+  String get labelInterval => 'Interval';
+
+  @override
+  String get labelMax => 'Max doses in 24 hours';
+
+  @override
+  String get intervalMissing =>
+      'The photo does not state an interval. Check with your doctor or pharmacist and enter it.';
+
+  @override
+  String get applyImport => 'Import';
+
+  @override
+  String get nothingSelected => 'Nothing selected to import';
+
+  @override
+  String imported(int added, int updated) {
+    return '$added added, $updated updated';
+  }
 }
