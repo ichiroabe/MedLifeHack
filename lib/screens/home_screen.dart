@@ -1,0 +1,165 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+
+import '../dialogs/pick_past_time.dart';
+import '../l10n/app_localizations.dart';
+import '../models/medicine.dart';
+import '../services/format.dart';
+import '../services/med_store.dart';
+import '../widgets/medicine_card.dart';
+import 'medicine_edit_screen.dart';
+
+/// 薬ごとの投与 OK / NG と残り時間を出し、投与を記録する画面。
+class HomeScreen extends StatefulWidget {
+  const HomeScreen({super.key, required this.store});
+
+  final MedStore store;
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  late final Timer _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    // 残り時間と OK / NG の切り替わりを追従させる
+    _timer = Timer.periodic(const Duration(seconds: 1), (_) => setState(() {}));
+  }
+
+  @override
+  void dispose() {
+    _timer.cancel();
+    super.dispose();
+  }
+
+  void _edit([Medicine? medicine]) => Navigator.push(
+    context,
+    MaterialPageRoute<void>(
+      builder: (_) =>
+          MedicineEditScreen(store: widget.store, medicine: medicine),
+    ),
+  );
+
+  Future<void> _takeNow(Medicine m) async {
+    final now = DateTime.now();
+    final status = widget.store.statusOf(m, now);
+    if (!status.canTake) {
+      final l = AppLocalizations.of(context);
+      final ok = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          icon: const Icon(Icons.warning_amber_rounded),
+          title: Text(l.ngConfirmTitle),
+          content: Text(
+            l.ngConfirmBody(
+              m.name,
+              formatWhen(l, status.nextAllowed!, now),
+              formatRemaining(l, status.remaining),
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: Text(l.recordAnyway),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: Text(l.cancel),
+            ),
+          ],
+        ),
+      );
+      if (ok != true || !mounted) return;
+    }
+    _record(m, DateTime.now());
+  }
+
+  /// 既に投与した事実の記録なので、OK / NG の確認は挟まない。
+  Future<void> _takeAt(Medicine m) async {
+    final time = await pickPastTime(context, DateTime.now());
+    if (time != null && mounted) _record(m, time);
+  }
+
+  void _record(Medicine m, DateTime time) {
+    final l = AppLocalizations.of(context);
+    final store = widget.store;
+    final dose = store.recordDose(m.id, time);
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          persist: false,
+          content: Text(
+            l.recorded(m.name, formatWhen(l, time, DateTime.now())),
+          ),
+          action: SnackBarAction(
+            label: l.undo,
+            onPressed: () => store.deleteDose(dose.id),
+          ),
+        ),
+      );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final medicines = widget.store.medicines;
+    final now = DateTime.now();
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('MedLifeHack'),
+        actions: [
+          if (medicines.isNotEmpty)
+            IconButton(
+              onPressed: _edit,
+              tooltip: l.addMedicine,
+              icon: const Icon(Icons.add),
+            ),
+        ],
+      ),
+      body: medicines.isEmpty
+          ? Center(
+              child: Padding(
+                padding: const EdgeInsets.all(32),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(l.emptyMedicines, textAlign: TextAlign.center),
+                    const SizedBox(height: 16),
+                    FilledButton.icon(
+                      onPressed: _edit,
+                      icon: const Icon(Icons.add),
+                      label: Text(l.addMedicine),
+                    ),
+                  ],
+                ),
+              ),
+            )
+          : ListView(
+              padding: const EdgeInsets.all(12),
+              children: [
+                for (final m in medicines)
+                  MedicineCard(
+                    key: ValueKey(m.id),
+                    medicine: m,
+                    status: widget.store.statusOf(m, now),
+                    onTakeNow: () => _takeNow(m),
+                    onTakeAt: () => _takeAt(m),
+                    onEdit: () => _edit(m),
+                  ),
+                Padding(
+                  padding: const EdgeInsets.all(8),
+                  child: Text(
+                    l.disclaimer,
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ),
+              ],
+            ),
+    );
+  }
+}

@@ -1,0 +1,116 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:medlifehack/main.dart';
+import 'package:medlifehack/models/medicine.dart';
+import 'package:medlifehack/services/med_store.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+void main() {
+  late SharedPreferences prefs;
+  late MedStore store;
+
+  Future<void> start(
+    WidgetTester tester, {
+    Map<String, Object> saved = const {},
+  }) async {
+    tester.platformDispatcher.localesTestValue = const [Locale('ja')];
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.platformDispatcher.clearAllTestValues);
+    addTearDown(tester.view.reset);
+    SharedPreferences.setMockInitialValues(saved);
+    prefs = await SharedPreferences.getInstance();
+    store = MedStore(prefs);
+    await tester.pumpWidget(MedLifeHackApp(store: store));
+  }
+
+  const med = Medicine(id: 'm', name: 'テスト薬', intervalMinutes: 360);
+
+  testWidgets('薬を追加して投与を記録すると NG になり、再起動後も残る', (tester) async {
+    await start(tester);
+    await tester.tap(find.text('薬を追加'));
+    await tester.pumpAndSettle();
+
+    // 名前と間隔が無いと保存できない
+    await tester.tap(find.text('保存'));
+    await tester.pump();
+    expect(find.text('名前を入力してください'), findsOneWidget);
+    expect(find.text('1分以上にしてください'), findsOneWidget);
+
+    await tester.enterText(find.widgetWithText(TextFormField, '薬の名前'), 'テスト薬');
+    await tester.enterText(find.widgetWithText(TextFormField, '間隔（時間）'), '6');
+    await tester.tap(find.text('保存'));
+    await tester.pumpAndSettle();
+    expect(find.text('投与OK'), findsOneWidget);
+
+    await tester.tap(find.text('今、投与した'));
+    await tester.pumpAndSettle();
+    expect(find.text('投与NG'), findsOneWidget);
+    expect(find.text('あと 6時間'), findsOneWidget);
+
+    final reloaded = MedStore(prefs);
+    expect(reloaded.medicines.single.name, 'テスト薬');
+    expect(reloaded.doses, hasLength(1));
+  });
+
+  testWidgets('NG のときは確認し、キャンセルなら記録しない', (tester) async {
+    await start(tester);
+    await store.saveMedicine(med);
+    store.recordDose('m', DateTime.now().subtract(const Duration(hours: 1)));
+    await tester.pump();
+
+    await tester.tap(find.text('今、投与した'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('キャンセル'));
+    await tester.pumpAndSettle();
+    expect(store.doses, hasLength(1));
+
+    await tester.tap(find.text('今、投与した'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('それでも記録'));
+    await tester.pumpAndSettle();
+    expect(store.doses, hasLength(2));
+
+    await tester.tap(find.text('取り消す'));
+    await tester.pumpAndSettle();
+    expect(store.doses, hasLength(1));
+  });
+
+  testWidgets('履歴の削除は取り消せる', (tester) async {
+    await start(tester);
+    await store.saveMedicine(med);
+    store.recordDose('m', DateTime.now());
+    await tester.tap(find.text('履歴'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('削除'));
+    await tester.pumpAndSettle();
+    expect(find.text('投与の記録はまだありません'), findsOneWidget);
+    await tester.tap(find.text('取り消す'));
+    await tester.pumpAndSettle();
+    expect(find.text('テスト薬'), findsOneWidget);
+  });
+
+  testWidgets('グラフを日・週・月で切り替えられる', (tester) async {
+    await start(tester);
+    await store.saveMedicine(med);
+    store.recordDose('m', DateTime.now());
+    await tester.tap(find.text('グラフ'));
+    await tester.pumpAndSettle();
+    expect(find.text('日ごとの投与回数'), findsOneWidget);
+    expect(find.text('時間帯ごとの投与回数'), findsOneWidget);
+    await tester.tap(find.text('日'));
+    await tester.pumpAndSettle();
+    expect(find.text('日ごとの投与回数'), findsNothing);
+    expect(find.text('時間帯ごとの投与回数'), findsOneWidget);
+    await tester.tap(find.text('月'));
+    await tester.pumpAndSettle();
+    expect(find.text('日ごとの投与回数'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('壊れた保存データは上書きで失わないよう退避する', (tester) async {
+    await start(tester, saved: {'medlifehack.data.v1': '{broken'});
+    expect(store.medicines, isEmpty);
+    expect(prefs.getString('medlifehack.data.broken'), '{broken');
+  });
+}

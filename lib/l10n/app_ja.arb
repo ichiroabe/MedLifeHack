@@ -1,0 +1,189 @@
+{
+  "@@locale": "ja",
+  "navRecord": "記録",
+  "navHistory": "履歴",
+  "navStats": "グラフ",
+  "addMedicine": "薬を追加",
+  "editMedicine": "薬を編集",
+  "emptyMedicines": "まず、記録したい薬を追加してください",
+  "emptyHistory": "投与の記録はまだありません",
+  "statusOk": "投与OK",
+  "statusNg": "投与NG",
+  "remaining": "あと {time}",
+  "@remaining": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "nextAt": "{time} から投与できます",
+  "@nextAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "elapsedLabel": "前回から",
+  "lastDoseLabel": "前回の投与",
+  "noDoseYet": "まだ記録がありません",
+  "count24hLabel": "直近24時間",
+  "count24h": "{count}回",
+  "@count24h": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "count24hMax": "{count} / {max}回",
+  "@count24hMax": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "reasonLimit": "24時間の上限回数に達しています",
+  "intervalInfo": "{time}以上あける",
+  "@intervalInfo": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "takeNow": "今、投与した",
+  "takeAt": "時刻を指定して記録",
+  "recorded": "{name} を {time} に記録しました",
+  "@recorded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "undo": "取り消す",
+  "cancel": "キャンセル",
+  "save": "保存",
+  "delete": "削除",
+  "ngConfirmTitle": "まだ投与の時間ではありません",
+  "ngConfirmBody": "{name} は {time} まで投与NGです（あと {remaining}）。それでも投与を記録しますか？",
+  "@ngConfirmBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "remaining": {
+        "type": "String"
+      }
+    }
+  },
+  "recordAnyway": "それでも記録",
+  "futureError": "未来の時刻は記録できません",
+  "fieldName": "薬の名前",
+  "fieldDose": "1回の量（任意）",
+  "fieldDoseHint": "例: 1錠",
+  "fieldIntervalHours": "間隔（時間）",
+  "fieldIntervalMinutes": "分",
+  "fieldMax": "24時間の上限回数（任意）",
+  "errName": "名前を入力してください",
+  "errInterval": "1分以上にしてください",
+  "errMinutes": "0〜59",
+  "errMax": "1以上の数字にしてください",
+  "disclaimer": "OK / NG は設定した間隔と上限回数による目安です。用法・用量は医師や薬剤師の指示、添付文書に従ってください。",
+  "deleteMedicineTitle": "{name} を削除しますか？",
+  "@deleteMedicineTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteMedicineBody": "この薬の投与記録 {count}件もすべて削除されます。元に戻せません。",
+  "@deleteMedicineBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "doseDeleted": "記録を削除しました",
+  "editTime": "時刻を変更",
+  "periodDay": "日",
+  "periodWeek": "週",
+  "periodMonth": "月",
+  "previousPeriod": "前の期間",
+  "nextPeriod": "次の期間",
+  "allMedicines": "すべての薬",
+  "totalDoses": "投与回数",
+  "peakHour": "多い時間帯",
+  "timesCount": "{count}回",
+  "@timesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hourRange": "{from}時台",
+  "@hourRange": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      }
+    }
+  },
+  "chartByDay": "日ごとの投与回数",
+  "chartByHour": "時間帯ごとの投与回数",
+  "noData": "この期間の記録はありません",
+  "showTable": "表で見る",
+  "durDays": "{d}日{h}時間",
+  "@durDays": {
+    "placeholders": {
+      "d": {
+        "type": "int"
+      },
+      "h": {
+        "type": "int"
+      }
+    }
+  },
+  "durHours": "{h}時間{m}分",
+  "@durHours": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "durHoursOnly": "{h}時間",
+  "@durHoursOnly": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      }
+    }
+  },
+  "durMinutes": "{m}分",
+  "@durMinutes": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      }
+    }
+  }
+}

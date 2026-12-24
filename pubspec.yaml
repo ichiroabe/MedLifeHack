@@ -1,0 +1,38 @@
+name: medlifehack
+description: "MedLifeHack - 薬の投与時刻を記録し、次に投与できるかを表示する Android アプリ"
+publish_to: 'none'
+
+# この version を上げて main に push すると、CI が v タグと Release を自動で作る。
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.4
+  flutter: ">=3.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  shared_preferences: ^2.3.3
+  uuid: ^4.5.1
+  intl: ^0.20.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.1
+
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: false
+  image_path: "assets/icon/medlifehack_icon_1024.png"
+  min_sdk_android: 21
+  adaptive_icon_background: "#0B7A75"
+  adaptive_icon_foreground: "assets/icon/medlifehack_foreground_1024.png"
+
+flutter:
+  uses-material-design: true
+  generate: true
