@@ -107,5 +107,11 @@
   "nothingSelected": "Nothing selected to import",
   "imported": "{added} added, {updated} updated",
   "importCamera": "Scan record with camera",
-  "importGallery": "Choose record photos"
+  "importGallery": "Choose record photos",
+  "trackMedicine": "Track OK / NG",
+  "trackMedicineBody": "Show on the home screen and record doses. An interval is required.",
+  "untrackedTitle": "Not tracked",
+  "untrackedBody": "Turn on the switch to track OK / NG.",
+  "noTracked": "Choose the medicines to track below",
+  "importUntrackedNote": "New medicines are added as not tracked. Choose which to track on the home screen afterwards."
 }

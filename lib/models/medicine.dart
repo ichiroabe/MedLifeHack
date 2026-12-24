@@ -3,17 +3,18 @@ class Medicine {
   const Medicine({
     required this.id,
     required this.name,
-    required this.intervalMinutes,
+    this.intervalMinutes,
     this.maxPer24h,
     this.doseLabel = '',
     this.usage = '',
+    this.tracked = true,
   });
 
   final String id;
   final String name;
 
-  /// 次の投与まで空ける最低時間（分）。
-  final int intervalMinutes;
+  /// 次の投与まで空ける最低時間（分）。null なら未設定。
+  final int? intervalMinutes;
 
   /// 直近24時間あたりの上限回数。null なら上限なし。
   final int? maxPer24h;
@@ -24,7 +25,13 @@ class Medicine {
   /// 用法のメモ（例: 1日3回 毎食後）。表示のみに使う。
   final String usage;
 
-  Duration get interval => Duration(minutes: intervalMinutes);
+  /// 投与 OK / NG の対象にするか。
+  final bool tracked;
+
+  /// 判定できる状態か。間隔が未設定のまま OK と出さないための条件も兼ねる。
+  bool get canEvaluate => tracked && intervalMinutes != null;
+
+  Duration get interval => Duration(minutes: intervalMinutes!);
 
   Medicine copyWith({
     String? name,
@@ -32,6 +39,7 @@ class Medicine {
     int? maxPer24h,
     String? doseLabel,
     String? usage,
+    bool? tracked,
   }) => Medicine(
     id: id,
     name: name ?? this.name,
@@ -39,6 +47,7 @@ class Medicine {
     maxPer24h: maxPer24h ?? this.maxPer24h,
     doseLabel: doseLabel ?? this.doseLabel,
     usage: usage ?? this.usage,
+    tracked: tracked ?? this.tracked,
   );
 
   Map<String, dynamic> toJson() => {
@@ -48,14 +57,17 @@ class Medicine {
     'maxPer24h': maxPer24h,
     'doseLabel': doseLabel,
     'usage': usage,
+    'tracked': tracked,
   };
 
   factory Medicine.fromJson(Map<String, dynamic> json) => Medicine(
     id: json['id'] as String,
     name: json['name'] as String,
-    intervalMinutes: json['intervalMinutes'] as int,
+    intervalMinutes: json['intervalMinutes'] as int?,
     maxPer24h: json['maxPer24h'] as int?,
     doseLabel: json['doseLabel'] as String? ?? '',
     usage: json['usage'] as String? ?? '',
+    // v1.1.0 以前に登録した薬は、すべて対象だった
+    tracked: json['tracked'] as bool? ?? true,
   );
 }

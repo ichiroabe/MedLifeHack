@@ -376,4 +376,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get importGallery => 'Choose record photos';
+
+  @override
+  String get trackMedicine => 'Track OK / NG';
+
+  @override
+  String get trackMedicineBody =>
+      'Show on the home screen and record doses. An interval is required.';
+
+  @override
+  String get untrackedTitle => 'Not tracked';
+
+  @override
+  String get untrackedBody => 'Turn on the switch to track OK / NG.';
+
+  @override
+  String get noTracked => 'Choose the medicines to track below';
+
+  @override
+  String get importUntrackedNote =>
+      'New medicines are added as not tracked. Choose which to track on the home screen afterwards.';
 }

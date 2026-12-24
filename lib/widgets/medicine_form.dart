@@ -12,6 +12,7 @@ class MedicineFormController {
     String usage = '',
     int? intervalMinutes,
     int? maxPer24h,
+    bool tracked = true,
   }) : name = TextEditingController(text: name),
        dose = TextEditingController(text: doseLabel),
        usage = TextEditingController(text: usage),
@@ -20,7 +21,8 @@ class MedicineFormController {
          text: intervalMinutes == null ? '' : '${intervalMinutes ~/ 60}',
        ),
        minutes = TextEditingController(text: '${(intervalMinutes ?? 0) % 60}'),
-       max = TextEditingController(text: maxPer24h?.toString() ?? '');
+       max = TextEditingController(text: maxPer24h?.toString() ?? ''),
+       tracked = ValueNotifier(tracked);
 
   final TextEditingController name;
   final TextEditingController dose;
@@ -28,6 +30,7 @@ class MedicineFormController {
   final TextEditingController hours;
   final TextEditingController minutes;
   final TextEditingController max;
+  final ValueNotifier<bool> tracked;
 
   static int _int(TextEditingController c) => int.tryParse(c.text) ?? 0;
   int get intervalMinutes => _int(hours) * 60 + _int(minutes);
@@ -37,14 +40,16 @@ class MedicineFormController {
     name: name.text.trim(),
     doseLabel: dose.text.trim(),
     usage: usage.text.trim(),
-    intervalMinutes: intervalMinutes,
+    intervalMinutes: intervalMinutes < 1 ? null : intervalMinutes,
     maxPer24h: int.tryParse(max.text),
+    tracked: tracked.value,
   );
 
   void dispose() {
     for (final c in [name, dose, usage, hours, minutes, max]) {
       c.dispose();
     }
+    tracked.dispose();
   }
 }
 
@@ -96,6 +101,17 @@ class MedicineFormFields extends StatelessWidget {
     const gap = SizedBox(height: 16);
     return Column(
       children: [
+        ValueListenableBuilder(
+          valueListenable: c.tracked,
+          builder: (_, tracked, _) => SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            value: tracked,
+            onChanged: (v) => c.tracked.value = v,
+            title: Text(l.trackMedicine),
+            subtitle: Text(l.trackMedicineBody),
+          ),
+        ),
+        gap,
         _text(
           c.name,
           l.fieldName,
@@ -114,7 +130,9 @@ class MedicineFormFields extends StatelessWidget {
               child: _number(
                 c.hours,
                 l.fieldIntervalHours,
-                (_) => c.intervalMinutes < 1 ? l.errInterval : null,
+                (_) => c.tracked.value && c.intervalMinutes < 1
+                    ? l.errInterval
+                    : null,
               ),
             ),
             const SizedBox(width: 12),

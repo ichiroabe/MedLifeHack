@@ -261,5 +261,11 @@
     }
   },
   "importCamera": "お薬手帳をカメラで撮影",
-  "importGallery": "お薬手帳の写真を選ぶ"
+  "importGallery": "お薬手帳の写真を選ぶ",
+  "trackMedicine": "投与OK / NGの対象にする",
+  "trackMedicineBody": "ホームに表示し、投与を記録します。投与間隔の入力が必要です。",
+  "untrackedTitle": "対象外の薬",
+  "untrackedBody": "スイッチを入れると、投与OK / NGの対象になります。",
+  "noTracked": "投与OK / NGの対象にする薬を、下から選んでください",
+  "importUntrackedNote": "新しい薬は「対象外」で登録されます。対象にする薬は、取り込んだあとにホームで選べます。"
 }

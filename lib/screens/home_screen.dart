@@ -41,13 +41,25 @@ class _HomeScreenState extends State<HomeScreen> {
     super.dispose();
   }
 
-  void _edit([Medicine? medicine]) => Navigator.push(
+  void _edit([Medicine? medicine, bool? track]) => Navigator.push(
     context,
     MaterialPageRoute<void>(
-      builder: (_) =>
-          MedicineEditScreen(store: widget.store, medicine: medicine),
+      builder: (_) => MedicineEditScreen(
+        store: widget.store,
+        medicine: medicine,
+        track: track,
+      ),
     ),
   );
+
+  /// 対象にする。間隔が未設定なら判定できないので、編集画面で入力してもらう。
+  void _track(Medicine m) {
+    if (m.intervalMinutes == null) {
+      _edit(m, true);
+    } else {
+      widget.store.saveMedicine(m.copyWith(tracked: true));
+    }
+  }
 
   void _import(ImageSource source) => Navigator.push(
     context,
@@ -131,6 +143,8 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final medicines = widget.store.medicines;
+    final tracked = medicines.where((m) => m.canEvaluate).toList();
+    final untracked = medicines.where((m) => !m.canEvaluate).toList();
     final now = DateTime.now();
     return Scaffold(
       appBar: AppBar(
@@ -193,7 +207,12 @@ class _HomeScreenState extends State<HomeScreen> {
           : ListView(
               padding: const EdgeInsets.all(12),
               children: [
-                for (final m in medicines)
+                if (tracked.isEmpty)
+                  Padding(
+                    padding: const EdgeInsets.all(8),
+                    child: Text(l.noTracked),
+                  ),
+                for (final m in tracked)
                   MedicineCard(
                     key: ValueKey(m.id),
                     medicine: m,
@@ -202,6 +221,41 @@ class _HomeScreenState extends State<HomeScreen> {
                     onTakeAt: () => _takeAt(m),
                     onEdit: () => _edit(m),
                   ),
+                if (untracked.isNotEmpty) ...[
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(8, 8, 8, 4),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l.untrackedTitle,
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
+                        Text(
+                          l.untrackedBody,
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                      ],
+                    ),
+                  ),
+                  for (final m in untracked)
+                    ListTile(
+                      key: ValueKey(m.id),
+                      contentPadding: const EdgeInsets.symmetric(horizontal: 8),
+                      title: Text(m.name),
+                      subtitle: Text(
+                        [
+                          m.doseLabel,
+                          m.usage,
+                        ].where((s) => s.isNotEmpty).join(' ・ '),
+                      ),
+                      onTap: () => _edit(m),
+                      trailing: Switch(
+                        value: false,
+                        onChanged: (_) => _track(m),
+                      ),
+                    ),
+                ],
                 Padding(
                   padding: const EdgeInsets.all(8),
                   child: Text(

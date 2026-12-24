@@ -373,4 +373,23 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get importGallery => 'お薬手帳の写真を選ぶ';
+
+  @override
+  String get trackMedicine => '投与OK / NGの対象にする';
+
+  @override
+  String get trackMedicineBody => 'ホームに表示し、投与を記録します。投与間隔の入力が必要です。';
+
+  @override
+  String get untrackedTitle => '対象外の薬';
+
+  @override
+  String get untrackedBody => 'スイッチを入れると、投与OK / NGの対象になります。';
+
+  @override
+  String get noTracked => '投与OK / NGの対象にする薬を、下から選んでください';
+
+  @override
+  String get importUntrackedNote =>
+      '新しい薬は「対象外」で登録されます。対象にする薬は、取り込んだあとにホームで選べます。';
 }

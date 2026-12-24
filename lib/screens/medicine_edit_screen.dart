@@ -7,10 +7,18 @@ import '../widgets/medicine_form.dart';
 
 /// 薬の追加・編集。
 class MedicineEditScreen extends StatefulWidget {
-  const MedicineEditScreen({super.key, required this.store, this.medicine});
+  const MedicineEditScreen({
+    super.key,
+    required this.store,
+    this.medicine,
+    this.track,
+  });
 
   final MedStore store;
   final Medicine? medicine;
+
+  /// 「対象にする」の初期値。null なら [medicine] の今の値。
+  final bool? track;
 
   @override
   State<MedicineEditScreen> createState() => _MedicineEditScreenState();
@@ -25,6 +33,7 @@ class _MedicineEditScreenState extends State<MedicineEditScreen> {
     usage: _old?.usage ?? '',
     intervalMinutes: _old?.intervalMinutes,
     maxPer24h: _old?.maxPer24h,
+    tracked: widget.track ?? _old?.tracked ?? true,
   );
 
   @override

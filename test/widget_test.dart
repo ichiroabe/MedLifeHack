@@ -138,7 +138,7 @@ void main() {
     expect(await GeminiService().getApiKey(), 'key');
   });
 
-  testWidgets('重複は承認した項目だけ上書きし、新規は間隔の入力を求める', (tester) async {
+  testWidgets('重複は承認した項目だけ上書きし、新規は対象外で入り、後から対象にできる', (tester) async {
     await start(tester);
     await store.saveMedicine(med);
     tester
@@ -167,20 +167,53 @@ void main() {
     await tester.ensureVisible(apply);
     await tester.tap(apply);
     await tester.pumpAndSettle();
-    expect(find.text('1分以上にしてください'), findsOneWidget);
-    expect(store.medicines, hasLength(1));
-
-    await tester.enterText(find.widgetWithText(TextFormField, '間隔（時間）'), '5');
-    await tester.ensureVisible(apply);
-    await tester.tap(apply);
-    await tester.pumpAndSettle();
     final [updated, added] = store.medicines;
     expect(updated.id, 'm');
     expect(updated.doseLabel, '2錠');
     expect(updated.intervalMinutes, 360); // 承認していないので元のまま
     expect(added.name, '新しい薬');
-    expect(added.intervalMinutes, 300);
+    expect(added.intervalMinutes, isNull);
     expect(added.maxPer24h, 3);
+    expect(added.tracked, isFalse);
+
+    // 対象の薬だけに OK / NG が出る
+    expect(find.text('投与OK'), findsOneWidget);
+
+    // 対象にするには間隔が必要
+    await tester.tap(find.byType(Switch));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('保存'));
+    await tester.pump();
+    expect(find.text('1分以上にしてください'), findsOneWidget);
+    await tester.enterText(find.widgetWithText(TextFormField, '間隔（時間）'), '5');
+    await tester.tap(find.text('保存'));
+    await tester.pumpAndSettle();
+    expect(find.text('投与OK'), findsNWidgets(2));
+    expect(find.text('対象外の薬'), findsNothing);
+    expect(MedStore(prefs).medicines.last.intervalMinutes, 300);
+  });
+
+  testWidgets('対象から外しても記録は残り、旧版のデータは対象のまま読める', (tester) async {
+    await start(
+      tester,
+      saved: {
+        'medlifehack.data.v1':
+            '{"medicines":[{"id":"m","name":"旧データ","intervalMinutes":360}],'
+            '"doses":[{"id":"d","medicineId":"m","time":0}]}',
+      },
+    );
+    expect(find.text('投与OK'), findsOneWidget);
+    await tester.tap(find.byTooltip('薬を編集'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(Switch));
+    await tester.tap(find.text('保存'));
+    await tester.pumpAndSettle();
+    expect(find.text('投与OK'), findsNothing);
+    expect(store.doses, hasLength(1));
+    // 間隔が残っているので、スイッチだけで対象に戻せる
+    await tester.tap(find.byType(Switch));
+    await tester.pumpAndSettle();
+    expect(find.text('投与OK'), findsOneWidget);
   });
 
   testWidgets('カメラと写真のどちらを選んだかに応じて起動する', (tester) async {

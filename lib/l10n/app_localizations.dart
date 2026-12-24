@@ -745,6 +745,42 @@ abstract class AppLocalizations {
   /// In ja, this message translates to:
   /// **'お薬手帳の写真を選ぶ'**
   String get importGallery;
+
+  /// No description provided for @trackMedicine.
+  ///
+  /// In ja, this message translates to:
+  /// **'投与OK / NGの対象にする'**
+  String get trackMedicine;
+
+  /// No description provided for @trackMedicineBody.
+  ///
+  /// In ja, this message translates to:
+  /// **'ホームに表示し、投与を記録します。投与間隔の入力が必要です。'**
+  String get trackMedicineBody;
+
+  /// No description provided for @untrackedTitle.
+  ///
+  /// In ja, this message translates to:
+  /// **'対象外の薬'**
+  String get untrackedTitle;
+
+  /// No description provided for @untrackedBody.
+  ///
+  /// In ja, this message translates to:
+  /// **'スイッチを入れると、投与OK / NGの対象になります。'**
+  String get untrackedBody;
+
+  /// No description provided for @noTracked.
+  ///
+  /// In ja, this message translates to:
+  /// **'投与OK / NGの対象にする薬を、下から選んでください'**
+  String get noTracked;
+
+  /// No description provided for @importUntrackedNote.
+  ///
+  /// In ja, this message translates to:
+  /// **'新しい薬は「対象外」で登録されます。対象にする薬は、取り込んだあとにホームで選べます。'**
+  String get importUntrackedNote;
 }
 
 class _AppLocalizationsDelegate

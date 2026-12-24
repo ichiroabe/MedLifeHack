@@ -16,6 +16,8 @@ class _Draft {
         usage: imported.usage ?? '',
         intervalMinutes: imported.intervalMinutes,
         maxPer24h: imported.maxPer24h,
+        // 一時的な薬なども含まれるため、対象にする薬は後から選んでもらう
+        tracked: false,
       );
 
   final ImportedMedicine imported;
@@ -116,7 +118,7 @@ class _ImportReviewScreenState extends State<ImportReviewScreen> {
       MedicineField.usage => (l.labelUsage, text(now.usage), photo.usage!),
       MedicineField.interval => (
         l.labelInterval,
-        interval(now.intervalMinutes),
+        now.intervalMinutes == null ? l.notSet : interval(now.intervalMinutes!),
         interval(photo.intervalMinutes!),
       ),
       MedicineField.max => (
@@ -199,9 +201,14 @@ class _ImportReviewScreenState extends State<ImportReviewScreen> {
                 ..._changes(l, d, target)
               else ...[
                 if (d.imported.intervalMinutes == null)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 16),
-                    child: Text(l.intervalMissing),
+                  ValueListenableBuilder(
+                    valueListenable: d.fields.tracked,
+                    builder: (_, tracked, _) => tracked
+                        ? Padding(
+                            padding: const EdgeInsets.only(bottom: 16),
+                            child: Text(l.intervalMissing),
+                          )
+                        : const SizedBox.shrink(),
                   ),
                 MedicineFormFields(controller: d.fields),
               ],
@@ -227,7 +234,7 @@ class _ImportReviewScreenState extends State<ImportReviewScreen> {
             children: [
               Padding(
                 padding: const EdgeInsets.fromLTRB(4, 0, 4, 12),
-                child: Text(l.reviewNote),
+                child: Text('${l.reviewNote}\n${l.importUntrackedNote}'),
               ),
               for (final d in _drafts) _card(l, d),
               FilledButton(onPressed: _apply, child: Text(l.applyImport)),
