@@ -235,7 +235,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addManually => 'Enter manually';
 
   @override
-  String get importFromPhoto => 'Import from a photo';
+  String get importFromPhoto => 'Import medication record';
 
   @override
   String get fieldUsage => 'Directions (optional)';
@@ -370,4 +370,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String imported(int added, int updated) {
     return '$added added, $updated updated';
   }
+
+  @override
+  String get importCamera => 'Scan record with camera';
+
+  @override
+  String get importGallery => 'Choose record photos';
 }

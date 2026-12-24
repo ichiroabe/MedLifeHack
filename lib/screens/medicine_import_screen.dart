@@ -17,10 +17,14 @@ class MedicineImportScreen extends StatefulWidget {
     super.key,
     required this.store,
     required this.gemini,
+    required this.source,
   });
 
   final MedStore store;
   final GeminiService gemini;
+
+  /// 画面を開いてすぐに起動する、写真の取得元。
+  final ImageSource source;
 
   @override
   State<MedicineImportScreen> createState() => _MedicineImportScreenState();
@@ -40,7 +44,13 @@ class _MedicineImportScreenState extends State<MedicineImportScreen> {
   @override
   void initState() {
     super.initState();
-    _checkKey();
+    _start();
+  }
+
+  Future<void> _start() async {
+    await _checkKey();
+    // キーが無ければ撮影しても読み取れないので、先に設定へ案内する
+    if (mounted && _hasKey == true) await _pick(widget.source);
   }
 
   Future<void> _checkKey() async {

@@ -188,7 +188,7 @@
   },
   "settings": "設定",
   "addManually": "手で入力",
-  "importFromPhoto": "お薬手帳の写真から取り込む",
+  "importFromPhoto": "お薬手帳から取り込む",
   "fieldUsage": "用法（任意）",
   "fieldUsageHint": "例: 1日3回 毎食後",
   "aiSettings": "AI（Gemini）",
@@ -259,5 +259,7 @@
         "type": "int"
       }
     }
-  }
+  },
+  "importCamera": "お薬手帳をカメラで撮影",
+  "importGallery": "お薬手帳の写真を選ぶ"
 }

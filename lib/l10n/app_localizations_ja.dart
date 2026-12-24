@@ -235,7 +235,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get addManually => '手で入力';
 
   @override
-  String get importFromPhoto => 'お薬手帳の写真から取り込む';
+  String get importFromPhoto => 'お薬手帳から取り込む';
 
   @override
   String get fieldUsage => '用法（任意）';
@@ -367,4 +367,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String imported(int added, int updated) {
     return '追加 $added件、更新 $updated件';
   }
+
+  @override
+  String get importCamera => 'お薬手帳をカメラで撮影';
+
+  @override
+  String get importGallery => 'お薬手帳の写真を選ぶ';
 }

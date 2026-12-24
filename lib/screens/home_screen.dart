@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 
 import '../dialogs/pick_past_time.dart';
 import '../l10n/app_localizations.dart';
@@ -48,11 +49,14 @@ class _HomeScreenState extends State<HomeScreen> {
     ),
   );
 
-  void _import() => Navigator.push(
+  void _import(ImageSource source) => Navigator.push(
     context,
     MaterialPageRoute<void>(
-      builder: (_) =>
-          MedicineImportScreen(store: widget.store, gemini: widget.gemini),
+      builder: (_) => MedicineImportScreen(
+        store: widget.store,
+        gemini: widget.gemini,
+        source: source,
+      ),
     ),
   );
 
@@ -139,7 +143,14 @@ class _HomeScreenState extends State<HomeScreen> {
               onSelected: (action) => action(),
               itemBuilder: (_) => [
                 PopupMenuItem(value: _edit, child: Text(l.addManually)),
-                PopupMenuItem(value: _import, child: Text(l.importFromPhoto)),
+                PopupMenuItem(
+                  value: () => _import(ImageSource.camera),
+                  child: Text(l.importCamera),
+                ),
+                PopupMenuItem(
+                  value: () => _import(ImageSource.gallery),
+                  child: Text(l.importGallery),
+                ),
               ],
             ),
           IconButton(
@@ -165,9 +176,15 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                     const SizedBox(height: 8),
                     OutlinedButton.icon(
-                      onPressed: _import,
+                      onPressed: () => _import(ImageSource.camera),
                       icon: const Icon(Icons.photo_camera_outlined),
-                      label: Text(l.importFromPhoto),
+                      label: Text(l.importCamera),
+                    ),
+                    const SizedBox(height: 8),
+                    OutlinedButton.icon(
+                      onPressed: () => _import(ImageSource.gallery),
+                      icon: const Icon(Icons.photo_library_outlined),
+                      label: Text(l.importGallery),
                     ),
                   ],
                 ),

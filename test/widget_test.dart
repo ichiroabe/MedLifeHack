@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:image_picker_platform_interface/image_picker_platform_interface.dart';
 import 'package:medlifehack/main.dart';
 import 'package:medlifehack/models/medicine.dart';
 import 'package:medlifehack/screens/import_review_screen.dart';
@@ -123,7 +124,7 @@ void main() {
 
   testWidgets('APIキーが無ければ設定へ案内し、登録すると取り込みに進める', (tester) async {
     await start(tester);
-    await tester.tap(find.text('お薬手帳の写真から取り込む'));
+    await tester.tap(find.text('お薬手帳をカメラで撮影'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('設定を開く'));
     await tester.pumpAndSettle();
@@ -181,4 +182,46 @@ void main() {
     expect(added.intervalMinutes, 300);
     expect(added.maxPer24h, 3);
   });
+
+  testWidgets('カメラと写真のどちらを選んだかに応じて起動する', (tester) async {
+    final picker = _FakePicker();
+    ImagePickerPlatform.instance = picker;
+    await start(tester);
+    await GeminiService().setApiKey('key');
+    await tester.tap(find.text('お薬手帳をカメラで撮影'));
+    await tester.pumpAndSettle();
+    expect(picker.calls, ['camera']);
+    // 撮影をやめても画面に留まり、撮り直せる
+    await tester.tap(find.text('撮影'));
+    await tester.pumpAndSettle();
+    expect(picker.calls, ['camera', 'camera']);
+
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('お薬手帳の写真を選ぶ'));
+    await tester.pumpAndSettle();
+    expect(picker.calls.last, 'gallery');
+  });
+}
+
+/// 何も選ばずに閉じた場合を模したピッカー。
+class _FakePicker extends ImagePickerPlatform {
+  final calls = <String>[];
+
+  @override
+  Future<XFile?> getImageFromSource({
+    required ImageSource source,
+    ImagePickerOptions options = const ImagePickerOptions(),
+  }) async {
+    calls.add(source.name);
+    return null;
+  }
+
+  @override
+  Future<List<XFile>> getMultiImageWithOptions({
+    MultiImagePickerOptions options = const MultiImagePickerOptions(),
+  }) async {
+    calls.add('gallery');
+    return [];
+  }
 }

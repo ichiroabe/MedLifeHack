@@ -491,7 +491,7 @@ abstract class AppLocalizations {
   /// No description provided for @importFromPhoto.
   ///
   /// In ja, this message translates to:
-  /// **'お薬手帳の写真から取り込む'**
+  /// **'お薬手帳から取り込む'**
   String get importFromPhoto;
 
   /// No description provided for @fieldUsage.
@@ -733,6 +733,18 @@ abstract class AppLocalizations {
   /// In ja, this message translates to:
   /// **'追加 {added}件、更新 {updated}件'**
   String imported(int added, int updated);
+
+  /// No description provided for @importCamera.
+  ///
+  /// In ja, this message translates to:
+  /// **'お薬手帳をカメラで撮影'**
+  String get importCamera;
+
+  /// No description provided for @importGallery.
+  ///
+  /// In ja, this message translates to:
+  /// **'お薬手帳の写真を選ぶ'**
+  String get importGallery;
 }
 
 class _AppLocalizationsDelegate

@@ -65,7 +65,7 @@
   "durMinutes": "{m}m",
   "settings": "Settings",
   "addManually": "Enter manually",
-  "importFromPhoto": "Import from a photo",
+  "importFromPhoto": "Import medication record",
   "fieldUsage": "Directions (optional)",
   "fieldUsageHint": "e.g. 3 times a day after meals",
   "aiSettings": "AI (Gemini)",
@@ -105,5 +105,7 @@
   "intervalMissing": "The photo does not state an interval. Check with your doctor or pharmacist and enter it.",
   "applyImport": "Import",
   "nothingSelected": "Nothing selected to import",
-  "imported": "{added} added, {updated} updated"
+  "imported": "{added} added, {updated} updated",
+  "importCamera": "Scan record with camera",
+  "importGallery": "Choose record photos"
 }
