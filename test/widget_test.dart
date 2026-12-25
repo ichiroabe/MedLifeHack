@@ -159,7 +159,7 @@ void main() {
           ),
         );
     await tester.pumpAndSettle();
-    expect(find.text('今: 6時間\n写真: 8時間'), findsOneWidget);
+    expect(find.text('今: 6時間\n取り込み: 8時間'), findsOneWidget);
     await tester.tap(find.text('1回の量'));
     await tester.pump();
 

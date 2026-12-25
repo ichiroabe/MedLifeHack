@@ -79,3 +79,9 @@ android {
 flutter {
     source = "../.."
 }
+
+dependencies {
+    // QR コードの読み取り。新しい版は compileSdk 37 と Kotlin 2.4 を必要とするため、
+    // 上げるときは Flutter 側の対応を確かめること。
+    implementation("io.github.zxing-cpp:android:3.0.2")
+}

@@ -12,6 +12,7 @@ import '../services/med_store.dart';
 import '../widgets/medicine_card.dart';
 import 'medicine_edit_screen.dart';
 import 'medicine_import_screen.dart';
+import 'qr_scan_screen.dart';
 import 'settings_screen.dart';
 
 /// 薬ごとの投与 OK / NG と残り時間を出し、投与を記録する画面。
@@ -60,6 +61,11 @@ class _HomeScreenState extends State<HomeScreen> {
       widget.store.saveMedicine(m.copyWith(tracked: true));
     }
   }
+
+  void _scanQr() => Navigator.push(
+    context,
+    MaterialPageRoute<void>(builder: (_) => QrScanScreen(store: widget.store)),
+  );
 
   void _import(ImageSource source) => Navigator.push(
     context,
@@ -157,6 +163,7 @@ class _HomeScreenState extends State<HomeScreen> {
               onSelected: (action) => action(),
               itemBuilder: (_) => [
                 PopupMenuItem(value: _edit, child: Text(l.addManually)),
+                PopupMenuItem(value: _scanQr, child: Text(l.importQr)),
                 PopupMenuItem(
                   value: () => _import(ImageSource.camera),
                   child: Text(l.importCamera),
@@ -187,6 +194,12 @@ class _HomeScreenState extends State<HomeScreen> {
                       onPressed: _edit,
                       icon: const Icon(Icons.add),
                       label: Text(l.addMedicine),
+                    ),
+                    const SizedBox(height: 8),
+                    OutlinedButton.icon(
+                      onPressed: _scanQr,
+                      icon: const Icon(Icons.qr_code_scanner),
+                      label: Text(l.importQr),
                     ),
                     const SizedBox(height: 8),
                     OutlinedButton.icon(

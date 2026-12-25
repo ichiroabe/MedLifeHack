@@ -333,7 +333,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String newValue(String value) {
-    return '写真: $value';
+    return '取り込み: $value';
   }
 
   @override
@@ -355,7 +355,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get labelMax => '24時間の上限回数';
 
   @override
-  String get intervalMissing => '写真に投与間隔の記載がありません。医師や薬剤師の指示を確認して入力してください。';
+  String get intervalMissing => 'お薬手帳に投与間隔の記載がありません。医師や薬剤師の指示を確認して入力してください。';
 
   @override
   String get applyImport => '取り込む';
@@ -392,4 +392,33 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get importUntrackedNote =>
       '新しい薬は「対象外」で登録されます。対象にする薬は、取り込んだあとにホームで選べます。';
+
+  @override
+  String get importQr => 'お薬手帳のQRコードを読み取る';
+
+  @override
+  String get qrHint => '薬局の明細書やお薬手帳のQRコードを、1つずつ枠に入れてください';
+
+  @override
+  String qrProgress(int read, int total) {
+    return '$total個のうち$read個を読み取りました。続きのQRコードを映してください';
+  }
+
+  @override
+  String get qrNotNotebook => 'お薬手帳のQRコードではありません';
+
+  @override
+  String get qrNoMedicine => 'このQRコードには薬の情報がありません';
+
+  @override
+  String get cameraDenied => 'カメラを使えません。スマホの設定で MedLifeHack にカメラを許可してください。';
+
+  @override
+  String get retry => 'もう一度';
+
+  @override
+  String get reviewNoteQr => 'お薬手帳の実物と見比べて確認してください。QRコードの情報は、この端末の中だけで処理しています。';
+
+  @override
+  String get reviewTitle => '取り込む薬の確認';
 }

@@ -671,7 +671,7 @@ abstract class AppLocalizations {
   /// No description provided for @newValue.
   ///
   /// In ja, this message translates to:
-  /// **'写真: {value}'**
+  /// **'取り込み: {value}'**
   String newValue(String value);
 
   /// No description provided for @notSet.
@@ -713,7 +713,7 @@ abstract class AppLocalizations {
   /// No description provided for @intervalMissing.
   ///
   /// In ja, this message translates to:
-  /// **'写真に投与間隔の記載がありません。医師や薬剤師の指示を確認して入力してください。'**
+  /// **'お薬手帳に投与間隔の記載がありません。医師や薬剤師の指示を確認して入力してください。'**
   String get intervalMissing;
 
   /// No description provided for @applyImport.
@@ -781,6 +781,60 @@ abstract class AppLocalizations {
   /// In ja, this message translates to:
   /// **'新しい薬は「対象外」で登録されます。対象にする薬は、取り込んだあとにホームで選べます。'**
   String get importUntrackedNote;
+
+  /// No description provided for @importQr.
+  ///
+  /// In ja, this message translates to:
+  /// **'お薬手帳のQRコードを読み取る'**
+  String get importQr;
+
+  /// No description provided for @qrHint.
+  ///
+  /// In ja, this message translates to:
+  /// **'薬局の明細書やお薬手帳のQRコードを、1つずつ枠に入れてください'**
+  String get qrHint;
+
+  /// No description provided for @qrProgress.
+  ///
+  /// In ja, this message translates to:
+  /// **'{total}個のうち{read}個を読み取りました。続きのQRコードを映してください'**
+  String qrProgress(int read, int total);
+
+  /// No description provided for @qrNotNotebook.
+  ///
+  /// In ja, this message translates to:
+  /// **'お薬手帳のQRコードではありません'**
+  String get qrNotNotebook;
+
+  /// No description provided for @qrNoMedicine.
+  ///
+  /// In ja, this message translates to:
+  /// **'このQRコードには薬の情報がありません'**
+  String get qrNoMedicine;
+
+  /// No description provided for @cameraDenied.
+  ///
+  /// In ja, this message translates to:
+  /// **'カメラを使えません。スマホの設定で MedLifeHack にカメラを許可してください。'**
+  String get cameraDenied;
+
+  /// No description provided for @retry.
+  ///
+  /// In ja, this message translates to:
+  /// **'もう一度'**
+  String get retry;
+
+  /// No description provided for @reviewNoteQr.
+  ///
+  /// In ja, this message translates to:
+  /// **'お薬手帳の実物と見比べて確認してください。QRコードの情報は、この端末の中だけで処理しています。'**
+  String get reviewNoteQr;
+
+  /// No description provided for @reviewTitle.
+  ///
+  /// In ja, this message translates to:
+  /// **'取り込む薬の確認'**
+  String get reviewTitle;
 }
 
 class _AppLocalizationsDelegate

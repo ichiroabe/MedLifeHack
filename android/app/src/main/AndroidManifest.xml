@@ -1,7 +1,13 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- お薬手帳の写真を Gemini API で読み取るときだけ使う。
-         撮影は標準カメラアプリに任せるため CAMERA 権限は宣言しない。 -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- お薬手帳の写真を Gemini API で読み取るときだけ使う。 -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- お薬手帳の QR コードの読み取りに使う。 -->
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-feature android:name="android.hardware.camera.any" android:required="false"/>
+    <!-- camera プラグインが動画撮影用に足す権限。映像を見るだけなので外す。 -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" tools:node="remove"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" tools:node="remove"/>
     <application
         android:label="MedLifeHack"
         android:name="${applicationName}"

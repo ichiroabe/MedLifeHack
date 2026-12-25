@@ -232,7 +232,7 @@
       }
     }
   },
-  "newValue": "写真: {value}",
+  "newValue": "取り込み: {value}",
   "@newValue": {
     "placeholders": {
       "value": {
@@ -246,7 +246,7 @@
   "labelUsage": "用法",
   "labelInterval": "間隔",
   "labelMax": "24時間の上限回数",
-  "intervalMissing": "写真に投与間隔の記載がありません。医師や薬剤師の指示を確認して入力してください。",
+  "intervalMissing": "お薬手帳に投与間隔の記載がありません。医師や薬剤師の指示を確認して入力してください。",
   "applyImport": "取り込む",
   "nothingSelected": "取り込む項目が選ばれていません",
   "imported": "追加 {added}件、更新 {updated}件",
@@ -267,5 +267,24 @@
   "untrackedTitle": "対象外の薬",
   "untrackedBody": "スイッチを入れると、投与OK / NGの対象になります。",
   "noTracked": "投与OK / NGの対象にする薬を、下から選んでください",
-  "importUntrackedNote": "新しい薬は「対象外」で登録されます。対象にする薬は、取り込んだあとにホームで選べます。"
+  "importUntrackedNote": "新しい薬は「対象外」で登録されます。対象にする薬は、取り込んだあとにホームで選べます。",
+  "importQr": "お薬手帳のQRコードを読み取る",
+  "qrHint": "薬局の明細書やお薬手帳のQRコードを、1つずつ枠に入れてください",
+  "qrProgress": "{total}個のうち{read}個を読み取りました。続きのQRコードを映してください",
+  "qrNotNotebook": "お薬手帳のQRコードではありません",
+  "qrNoMedicine": "このQRコードには薬の情報がありません",
+  "cameraDenied": "カメラを使えません。スマホの設定で MedLifeHack にカメラを許可してください。",
+  "retry": "もう一度",
+  "reviewNoteQr": "お薬手帳の実物と見比べて確認してください。QRコードの情報は、この端末の中だけで処理しています。",
+  "@qrProgress": {
+    "placeholders": {
+      "read": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewTitle": "取り込む薬の確認"
 }

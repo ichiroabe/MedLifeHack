@@ -35,10 +35,14 @@ class ImportReviewScreen extends StatefulWidget {
     super.key,
     required this.store,
     required this.found,
+    this.fromAi = true,
   });
 
   final MedStore store;
   final List<ImportedMedicine> found;
+
+  /// AI が写真から読んだものか。QR コードなら false。
+  final bool fromAi;
 
   @override
   State<ImportReviewScreen> createState() => _ImportReviewScreenState();
@@ -55,7 +59,7 @@ class _ImportReviewScreenState extends State<ImportReviewScreen> {
         _Draft(
           m,
           findDuplicate(m, widget.store.medicines)?.id,
-          // 写真の中で同じ薬が重なっていたら、2件目以降は選ばない状態にしておく
+          // 取り込む中で同じ薬が重なっていたら、2件目以降は選ばない状態にしておく
           seen.add(normalizeMedicineName(m.name)),
         ),
     ];
@@ -104,27 +108,27 @@ class _ImportReviewScreenState extends State<ImportReviewScreen> {
     AppLocalizations l,
     MedicineField field,
     Medicine now,
-    ImportedMedicine photo,
+    ImportedMedicine found,
   ) {
     String text(String s) => s.isEmpty ? l.notSet : s;
     String interval(int m) => formatDuration(l, Duration(minutes: m));
     return switch (field) {
-      MedicineField.name => (l.labelName, now.name, photo.name),
+      MedicineField.name => (l.labelName, now.name, found.name),
       MedicineField.dose => (
         l.labelDose,
         text(now.doseLabel),
-        photo.doseLabel!,
+        found.doseLabel!,
       ),
-      MedicineField.usage => (l.labelUsage, text(now.usage), photo.usage!),
+      MedicineField.usage => (l.labelUsage, text(now.usage), found.usage!),
       MedicineField.interval => (
         l.labelInterval,
         now.intervalMinutes == null ? l.notSet : interval(now.intervalMinutes!),
-        interval(photo.intervalMinutes!),
+        interval(found.intervalMinutes!),
       ),
       MedicineField.max => (
         l.labelMax,
         now.maxPer24h == null ? l.notSet : l.timesCount(now.maxPer24h!),
-        l.timesCount(photo.maxPer24h!),
+        l.timesCount(found.maxPer24h!),
       ),
     };
   }
@@ -137,7 +141,7 @@ class _ImportReviewScreenState extends State<ImportReviewScreen> {
       for (final field in changes)
         Builder(
           builder: (context) {
-            final (label, now, photo) = _describe(l, field, target, d.imported);
+            final (label, now, found) = _describe(l, field, target, d.imported);
             return CheckboxListTile(
               contentPadding: EdgeInsets.zero,
               controlAffinity: ListTileControlAffinity.leading,
@@ -146,7 +150,7 @@ class _ImportReviewScreenState extends State<ImportReviewScreen> {
                 () => v! ? d.approved.add(field) : d.approved.remove(field),
               ),
               title: Text(label),
-              subtitle: Text('${l.currentValue(now)}\n${l.newValue(photo)}'),
+              subtitle: Text('${l.currentValue(now)}\n${l.newValue(found)}'),
             );
           },
         ),
@@ -223,7 +227,7 @@ class _ImportReviewScreenState extends State<ImportReviewScreen> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(l.importFromPhoto)),
+      appBar: AppBar(title: Text(l.reviewTitle)),
       // ListView だと画面外の入力欄が検証されないため、すべて組み立てておく
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(12),
@@ -234,7 +238,10 @@ class _ImportReviewScreenState extends State<ImportReviewScreen> {
             children: [
               Padding(
                 padding: const EdgeInsets.fromLTRB(4, 0, 4, 12),
-                child: Text('${l.reviewNote}\n${l.importUntrackedNote}'),
+                child: Text(
+                  '${widget.fromAi ? l.reviewNote : l.reviewNoteQr}\n'
+                  '${l.importUntrackedNote}',
+                ),
               ),
               for (final d in _drafts) _card(l, d),
               FilledButton(onPressed: _apply, child: Text(l.applyImport)),

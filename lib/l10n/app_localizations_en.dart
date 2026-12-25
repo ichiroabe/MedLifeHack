@@ -335,7 +335,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String newValue(String value) {
-    return 'Photo: $value';
+    return 'New: $value';
   }
 
   @override
@@ -358,7 +358,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get intervalMissing =>
-      'The photo does not state an interval. Check with your doctor or pharmacist and enter it.';
+      'The record does not state an interval. Check with your doctor or pharmacist and enter it.';
 
   @override
   String get applyImport => 'Import';
@@ -396,4 +396,36 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get importUntrackedNote =>
       'New medicines are added as not tracked. Choose which to track on the home screen afterwards.';
+
+  @override
+  String get importQr => 'Scan medication QR code';
+
+  @override
+  String get qrHint =>
+      'Place the QR codes from the pharmacy one at a time in the frame';
+
+  @override
+  String qrProgress(int read, int total) {
+    return 'Read $read of $total. Show the next QR code';
+  }
+
+  @override
+  String get qrNotNotebook => 'This is not a medication record QR code';
+
+  @override
+  String get qrNoMedicine => 'This QR code contains no medicines';
+
+  @override
+  String get cameraDenied =>
+      'The camera is not available. Allow camera access for MedLifeHack in system settings.';
+
+  @override
+  String get retry => 'Try again';
+
+  @override
+  String get reviewNoteQr =>
+      'Compare with the original record. QR code data is processed only on this device.';
+
+  @override
+  String get reviewTitle => 'Review medicines';
 }

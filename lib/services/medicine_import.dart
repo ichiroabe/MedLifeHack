@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import '../models/medicine.dart';
 
-/// 写真から読み取った薬。書かれていなかった項目は null。
+/// お薬手帳の QR コードや写真から読み取った薬。書かれていなかった項目は null。
 class ImportedMedicine {
   const ImportedMedicine({
     required this.name,
@@ -71,13 +71,42 @@ enum MedicineField { name, dose, usage, interval, max }
 /// 全角・半角、大文字・小文字、空白の違いを無視して比べるための名前。
 ///
 /// 規格（60mg など）が違えば別の薬なので、それ以外の表記揺れは寄せない。
-String normalizeMedicineName(String name) {
-  final half = String.fromCharCodes([
-    for (final c in name.runes)
-      // 全角英数記号 (！〜～) は半角と同じ並びで 0xFEE0 ずれている
-      if (c >= 0xFF01 && c <= 0xFF5E) c - 0xFEE0 else c,
-  ]);
-  return half.toLowerCase().replaceAll(RegExp(r'\s'), '');
+String normalizeMedicineName(String name) => toFullWidthKana(
+  toHalfWidthAscii(name),
+).toLowerCase().replaceAll(RegExp(r'\s'), '');
+
+/// 全角の英数字と記号を半角にする。
+String toHalfWidthAscii(String text) => String.fromCharCodes([
+  for (final c in text.runes)
+    // 全角英数記号 (！〜～) は半角と同じ並びで 0xFEE0 ずれている
+    if (c >= 0xFF01 && c <= 0xFF5E) c - 0xFEE0 else c,
+]);
+
+/// 半角カタカナを全角にする。濁点・半濁点は前の文字と1文字にまとめる。
+String toFullWidthKana(String text) {
+  // U+FF61 (｡) から U+FF9F (ﾟ) までに対応する全角文字
+  const full =
+      '。「」、・ヲァィゥェォャュョッーアイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワン゛゜';
+  const voiced = {
+    'ウ': 'ヴ', 'カ': 'ガ', 'キ': 'ギ', 'ク': 'グ', 'ケ': 'ゲ', 'コ': 'ゴ', //
+    'サ': 'ザ', 'シ': 'ジ', 'ス': 'ズ', 'セ': 'ゼ', 'ソ': 'ゾ',
+    'タ': 'ダ', 'チ': 'ヂ', 'ツ': 'ヅ', 'テ': 'デ', 'ト': 'ド',
+    'ハ': 'バ', 'ヒ': 'ビ', 'フ': 'ブ', 'ヘ': 'ベ', 'ホ': 'ボ',
+  };
+  const semiVoiced = {'ハ': 'パ', 'ヒ': 'ピ', 'フ': 'プ', 'ヘ': 'ペ', 'ホ': 'ポ'};
+  final out = <String>[];
+  for (final c in text.runes) {
+    final marks = c == 0xFF9E ? voiced : (c == 0xFF9F ? semiVoiced : null);
+    final combined = out.isEmpty ? null : marks?[out.last];
+    if (combined != null) {
+      out.last = combined;
+    } else {
+      out.add(
+        c >= 0xFF61 && c <= 0xFF9F ? full[c - 0xFF61] : String.fromCharCode(c),
+      );
+    }
+  }
+  return out.join();
 }
 
 /// 同じ名前で登録済みの薬。無ければ null。
