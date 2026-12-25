@@ -473,4 +473,18 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get ungrouped => 'グループに入っていないため、記録できない薬があります';
+
+  @override
+  String get fieldHospital => '処方元の病院（任意）';
+
+  @override
+  String get fieldHospitalHint => '例: ○○病院 内科';
+
+  @override
+  String get labelHospital => '処方元の病院';
+
+  @override
+  String prescribedBy(String name) {
+    return '処方: $name';
+  }
 }

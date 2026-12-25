@@ -14,6 +14,7 @@ class _Draft {
         name: imported.name,
         doseLabel: imported.doseLabel ?? '',
         usage: imported.usage ?? '',
+        hospital: imported.hospital ?? '',
         intervalMinutes: imported.intervalMinutes,
         maxPer24h: imported.maxPer24h,
         // 一時的な薬なども含まれるため、対象にする薬は後から選んでもらう
@@ -120,6 +121,11 @@ class _ImportReviewScreenState extends State<ImportReviewScreen> {
         found.doseLabel!,
       ),
       MedicineField.usage => (l.labelUsage, text(now.usage), found.usage!),
+      MedicineField.hospital => (
+        l.labelHospital,
+        text(now.hospital),
+        found.hospital!,
+      ),
       MedicineField.interval => (
         l.labelInterval,
         now.intervalMinutes == null ? l.notSet : interval(now.intervalMinutes!),

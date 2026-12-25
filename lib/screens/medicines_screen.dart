@@ -158,6 +158,7 @@ class MedicinesScreen extends StatelessWidget {
                           if (m.intervalMinutes != null)
                             l.intervalInfo(formatDuration(l, m.interval)),
                         ].where((s) => s.isNotEmpty).join(' ・ '),
+                        if (m.hospital.isNotEmpty) l.prescribedBy(m.hospital),
                         groupNames(m),
                       ].where((s) => s.isNotEmpty).join('\n'),
                     ),

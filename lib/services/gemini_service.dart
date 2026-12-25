@@ -85,12 +85,13 @@ class GeminiService {
 画像は日本のお薬手帳、または薬の説明書・薬袋です。写っている薬をすべて抜き出してください。
 
 - 画像に書かれている内容だけを使い、推測や薬の一般知識で補わないこと。書かれていない項目、読み取れない項目は null にする。
-- 患者名、生年月日、医療機関名、薬局名などは出力しない。
+- 患者名、生年月日、医師名、薬局名などは出力しない。
 - 同じ薬が複数回載っている場合は、日付が最も新しいものだけにする。
 
 name: 薬の名前。規格（例: 60mg）も含めて書かれているとおりに。
 dosePerTime: 1回の量（例: 1錠）。1日量しか書かれていなければ null。
 usage: 用法の記載（例: 1日3回 毎食後）。
+hospital: その薬を処方した病院・医院の名前。診療科も書かれていれば「○○病院 内科」のように続ける。薬局名しか書かれていなければ null。
 timesPerDay: 1日の回数。「1日3回」「1日3回まで」なら 3。書かれていなければ null。
 minIntervalMinutes: 「6時間以上あけて」のように投与間隔が明記されている場合だけ、分に直した値。1日の回数から計算してはいけない。''';
 
@@ -107,6 +108,7 @@ minIntervalMinutes: 「6時間以上あけて」のように投与間隔が明�
         'name': {'type': 'STRING'},
         'dosePerTime': _field('STRING'),
         'usage': _field('STRING'),
+        'hospital': _field('STRING'),
         'timesPerDay': _field('INTEGER'),
         'minIntervalMinutes': _field('INTEGER'),
       },

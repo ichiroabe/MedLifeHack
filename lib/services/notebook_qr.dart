@@ -92,18 +92,35 @@ List<String> _fields(String line) =>
 
 String _at(List<String> fields, int i) => i < fields.length ? fields[i] : '';
 
-/// お薬手帳のレコードから薬を取り出す。氏名や医療機関などは読まずに捨てる。
+/// お薬手帳のレコードから薬を取り出す。患者や医師の氏名などは読まずに捨てる。
 List<ImportedMedicine> parseNotebook(List<String> lines) {
   final found = <_Drug>[];
   // RP 番号（処方の番号）は、調剤日 (レコード 5) が変わると振り直される
   var group = <String, _Prescription>{};
+  var hospital = '';
+  var department = '';
   for (final f in lines.map(_fields)) {
     final rp = group.putIfAbsent(_at(f, 1), _Prescription.new);
     switch (f[0]) {
       case '5':
         group = {};
+        hospital = department = '';
+      // 調剤した所。点数表コードが医科 (1) か歯科 (3) なら、薬局ではなく
+      // 院内処方をした病院。薬局のデータでは続く 51 に病院名が入る
+      case '11' when const {'1', '3'}.contains(_at(f, 3)):
+        hospital = _at(f, 1);
+      case '51' when _at(f, 1).isNotEmpty:
+        hospital = _at(f, 1);
+      // 次の 55 が現れるまでの薬は、この医師の処方。氏名は使わず診療科だけ読む
+      case '55':
+        department = _at(f, 2);
       case '201' when _at(f, 2).isNotEmpty:
-        final drug = _Drug(rp, _at(f, 2), _at(f, 3) + _at(f, 4));
+        final drug = _Drug(
+          rp,
+          _at(f, 2),
+          _at(f, 3) + _at(f, 4),
+          [hospital, department].where((s) => s.isNotEmpty).join(' '),
+        );
         rp.last = drug;
         found.add(drug);
       case '281':
@@ -123,6 +140,7 @@ List<ImportedMedicine> parseNotebook(List<String> lines) {
           name: toFullWidthKana(d.name),
           doseLabel: d.rp.form == '3' ? d.amount : null,
           usage: _usage(d),
+          hospital: d.hospital.isEmpty ? null : toFullWidthKana(d.hospital),
           maxPer24h: timesPerDay(d.rp.usage),
         ),
   ];
@@ -136,13 +154,14 @@ class _Prescription {
 }
 
 class _Drug {
-  _Drug(this.rp, this.name, this.amount);
+  _Drug(this.rp, this.name, this.amount, this.hospital);
 
   final _Prescription rp;
   final String name;
 
   /// 用量。剤形によって意味が違い、内服は1日量、屯服は1回量、外用などは全量。
   final String amount;
+  final String hospital;
   final notes = <String>[];
 }
 

@@ -132,6 +132,7 @@ class _GroupEditScreenState extends State<GroupEditScreen> {
                   if (!m.canEvaluate) l.notEvaluated,
                   m.doseLabel,
                   m.usage,
+                  m.hospital,
                 ].where((s) => s.isNotEmpty).join(' ・ '),
               ),
             ),

@@ -119,6 +119,8 @@ class _Member extends StatelessWidget {
             ].where((s) => s.isNotEmpty).join('  '),
             style: text.titleMedium?.copyWith(color: fg),
           ),
+          if (medicine.hospital.isNotEmpty)
+            Text(l.prescribedBy(medicine.hospital), style: small),
           Row(
             children: [
               Icon(icon, color: fg, size: 20),

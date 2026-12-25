@@ -47,6 +47,10 @@ class HistoryScreen extends StatelessWidget {
               itemBuilder: (context, i) {
                 final dose = doses[i];
                 final medicine = store.medicineById(dose.medicineId);
+                final detail = [
+                  medicine?.doseLabel ?? '',
+                  medicine?.hospital ?? '',
+                ].where((s) => s.isNotEmpty).join(' ・ ');
                 final newDay =
                     i == 0 ||
                     !DateUtils.isSameDay(doses[i - 1].time, dose.time);
@@ -67,9 +71,7 @@ class HistoryScreen extends StatelessWidget {
                         style: Theme.of(context).textTheme.titleMedium,
                       ),
                       title: Text(medicine?.name ?? ''),
-                      subtitle: (medicine?.doseLabel ?? '').isEmpty
-                          ? null
-                          : Text(medicine!.doseLabel),
+                      subtitle: detail.isEmpty ? null : Text(detail),
                       trailing: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [

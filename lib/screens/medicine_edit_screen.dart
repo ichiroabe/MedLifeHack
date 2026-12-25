@@ -31,6 +31,7 @@ class _MedicineEditScreenState extends State<MedicineEditScreen> {
     name: _old?.name ?? '',
     doseLabel: _old?.doseLabel ?? '',
     usage: _old?.usage ?? '',
+    hospital: _old?.hospital ?? '',
     intervalMinutes: _old?.intervalMinutes,
     maxPer24h: _old?.maxPer24h,
     tracked: widget.track ?? _old?.tracked ?? true,

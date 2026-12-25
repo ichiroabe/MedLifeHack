@@ -139,5 +139,9 @@
   "homeNoMedicine": "Add medicines and create a group on the Medicines tab to record doses here",
   "homeNoGroup": "Doses are recorded by group. Create a group such as \"After breakfast\" on the Medicines tab",
   "openMedicines": "Open the Medicines tab",
-  "ungrouped": "Some medicines cannot be recorded because they are not in a group"
+  "ungrouped": "Some medicines cannot be recorded because they are not in a group",
+  "fieldHospital": "Prescribed by (optional)",
+  "fieldHospitalHint": "e.g. City Hospital, Internal Medicine",
+  "labelHospital": "Prescribed by",
+  "prescribedBy": "From: {name}"
 }

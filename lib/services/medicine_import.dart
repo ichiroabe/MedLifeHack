@@ -8,6 +8,7 @@ class ImportedMedicine {
     required this.name,
     this.doseLabel,
     this.usage,
+    this.hospital,
     this.maxPer24h,
     this.intervalMinutes,
   });
@@ -15,6 +16,7 @@ class ImportedMedicine {
   final String name;
   final String? doseLabel;
   final String? usage;
+  final String? hospital;
   final int? maxPer24h;
   final int? intervalMinutes;
 
@@ -34,6 +36,7 @@ class ImportedMedicine {
             name: string(m['name'])!,
             doseLabel: string(m['dosePerTime']),
             usage: string(m['usage']),
+            hospital: string(m['hospital']),
             maxPer24h: number(m['timesPerDay'], 99),
             intervalMinutes: number(m['minIntervalMinutes'], 999 * 60 + 59),
           ),
@@ -47,6 +50,9 @@ class ImportedMedicine {
       MedicineField.name,
     if (doseLabel != null && doseLabel != m.doseLabel) MedicineField.dose,
     if (usage != null && usage != m.usage) MedicineField.usage,
+    if (hospital != null &&
+        normalizeMedicineName(hospital!) != normalizeMedicineName(m.hospital))
+      MedicineField.hospital,
     if (intervalMinutes != null && intervalMinutes != m.intervalMinutes)
       MedicineField.interval,
     if (maxPer24h != null && maxPer24h != m.maxPer24h) MedicineField.max,
@@ -60,13 +66,14 @@ class ImportedMedicine {
       name: pick(MedicineField.name, name),
       doseLabel: pick(MedicineField.dose, doseLabel),
       usage: pick(MedicineField.usage, usage),
+      hospital: pick(MedicineField.hospital, hospital),
       intervalMinutes: pick(MedicineField.interval, intervalMinutes),
       maxPer24h: pick(MedicineField.max, maxPer24h),
     );
   }
 }
 
-enum MedicineField { name, dose, usage, interval, max }
+enum MedicineField { name, dose, usage, hospital, interval, max }
 
 /// 全角・半角、大文字・小文字、空白の違いを無視して比べるための名前。
 ///

@@ -7,6 +7,7 @@ class Medicine {
     this.maxPer24h,
     this.doseLabel = '',
     this.usage = '',
+    this.hospital = '',
     this.tracked = true,
   });
 
@@ -25,6 +26,9 @@ class Medicine {
   /// 用法のメモ（例: 1日3回 毎食後）。表示のみに使う。
   final String usage;
 
+  /// 処方した医療機関のメモ（例: 工業会病院 内科）。表示のみに使う。
+  final String hospital;
+
   /// 投与 OK / NG の対象にするか。
   final bool tracked;
 
@@ -39,6 +43,7 @@ class Medicine {
     int? maxPer24h,
     String? doseLabel,
     String? usage,
+    String? hospital,
     bool? tracked,
   }) => Medicine(
     id: id,
@@ -47,6 +52,7 @@ class Medicine {
     maxPer24h: maxPer24h ?? this.maxPer24h,
     doseLabel: doseLabel ?? this.doseLabel,
     usage: usage ?? this.usage,
+    hospital: hospital ?? this.hospital,
     tracked: tracked ?? this.tracked,
   );
 
@@ -57,6 +63,7 @@ class Medicine {
     'maxPer24h': maxPer24h,
     'doseLabel': doseLabel,
     'usage': usage,
+    'hospital': hospital,
     'tracked': tracked,
   };
 
@@ -67,6 +74,8 @@ class Medicine {
     maxPer24h: json['maxPer24h'] as int?,
     doseLabel: json['doseLabel'] as String? ?? '',
     usage: json['usage'] as String? ?? '',
+    // v1.5.0 以前のデータには無い
+    hospital: json['hospital'] as String? ?? '',
     // v1.1.0 以前に登録した薬は、すべて対象だった
     tracked: json['tracked'] as bool? ?? true,
   );

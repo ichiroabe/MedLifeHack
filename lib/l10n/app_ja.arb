@@ -300,5 +300,16 @@
   "homeNoMedicine": "「薬」タブで薬を登録し、グループを作ると、ここで投与を記録できます",
   "homeNoGroup": "投与はグループごとに記録します。「薬」タブで「朝食後」などのグループを作ってください",
   "openMedicines": "「薬」タブを開く",
-  "ungrouped": "グループに入っていないため、記録できない薬があります"
+  "ungrouped": "グループに入っていないため、記録できない薬があります",
+  "fieldHospital": "処方元の病院（任意）",
+  "fieldHospitalHint": "例: ○○病院 内科",
+  "labelHospital": "処方元の病院",
+  "prescribedBy": "処方: {name}",
+  "@prescribedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -237,6 +237,29 @@ void main() {
     expect(store.medicines.single.canEvaluate, isTrue);
   });
 
+  testWidgets('処方元の病院を入力すると、薬・記録・履歴に出る', (tester) async {
+    await start(tester);
+    await store.saveMedicine(med);
+    await store.saveGroup(group);
+    store.recordDose('m', DateTime.now());
+    await tab(tester, '薬');
+    await tester.tap(find.text('テスト薬').last);
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.widgetWithText(TextFormField, '処方元の病院（任意）'),
+      '工業会病院 内科',
+    );
+    await tester.ensureVisible(find.text('保存'));
+    await tester.tap(find.text('保存'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('処方: 工業会病院 内科'), findsOneWidget);
+    expect(MedStore(prefs).medicines.single.hospital, '工業会病院 内科');
+    await tab(tester, '記録');
+    expect(find.text('処方: 工業会病院 内科'), findsOneWidget);
+    await tab(tester, '履歴');
+    expect(find.text('工業会病院 内科'), findsOneWidget);
+  });
+
   testWidgets('判定する薬がグループに無ければ、記録の画面で知らせる', (tester) async {
     await start(tester);
     await store.saveMedicine(med);

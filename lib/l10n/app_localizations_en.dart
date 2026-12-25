@@ -486,4 +486,18 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get ungrouped =>
       'Some medicines cannot be recorded because they are not in a group';
+
+  @override
+  String get fieldHospital => 'Prescribed by (optional)';
+
+  @override
+  String get fieldHospitalHint => 'e.g. City Hospital, Internal Medicine';
+
+  @override
+  String get labelHospital => 'Prescribed by';
+
+  @override
+  String prescribedBy(String name) {
+    return 'From: $name';
+  }
 }

@@ -937,6 +937,30 @@ abstract class AppLocalizations {
   /// In ja, this message translates to:
   /// **'グループに入っていないため、記録できない薬があります'**
   String get ungrouped;
+
+  /// No description provided for @fieldHospital.
+  ///
+  /// In ja, this message translates to:
+  /// **'処方元の病院（任意）'**
+  String get fieldHospital;
+
+  /// No description provided for @fieldHospitalHint.
+  ///
+  /// In ja, this message translates to:
+  /// **'例: ○○病院 内科'**
+  String get fieldHospitalHint;
+
+  /// No description provided for @labelHospital.
+  ///
+  /// In ja, this message translates to:
+  /// **'処方元の病院'**
+  String get labelHospital;
+
+  /// No description provided for @prescribedBy.
+  ///
+  /// In ja, this message translates to:
+  /// **'処方: {name}'**
+  String prescribedBy(String name);
 }
 
 class _AppLocalizationsDelegate

@@ -10,12 +10,14 @@ class MedicineFormController {
     String name = '',
     String doseLabel = '',
     String usage = '',
+    String hospital = '',
     int? intervalMinutes,
     int? maxPer24h,
     bool tracked = true,
   }) : name = TextEditingController(text: name),
        dose = TextEditingController(text: doseLabel),
        usage = TextEditingController(text: usage),
+       hospital = TextEditingController(text: hospital),
        // 間隔は薬ごとに違うため、もっともらしい初期値は入れず必ず入力してもらう
        hours = TextEditingController(
          text: intervalMinutes == null ? '' : '${intervalMinutes ~/ 60}',
@@ -27,6 +29,7 @@ class MedicineFormController {
   final TextEditingController name;
   final TextEditingController dose;
   final TextEditingController usage;
+  final TextEditingController hospital;
   final TextEditingController hours;
   final TextEditingController minutes;
   final TextEditingController max;
@@ -40,13 +43,14 @@ class MedicineFormController {
     name: name.text.trim(),
     doseLabel: dose.text.trim(),
     usage: usage.text.trim(),
+    hospital: hospital.text.trim(),
     intervalMinutes: intervalMinutes < 1 ? null : intervalMinutes,
     maxPer24h: int.tryParse(max.text),
     tracked: tracked.value,
   );
 
   void dispose() {
-    for (final c in [name, dose, usage, hours, minutes, max]) {
+    for (final c in [name, dose, usage, hospital, hours, minutes, max]) {
       c.dispose();
     }
     tracked.dispose();
@@ -121,6 +125,8 @@ class MedicineFormFields extends StatelessWidget {
         _text(c.dose, l.fieldDose, hint: l.fieldDoseHint),
         gap,
         _text(c.usage, l.fieldUsage, hint: l.fieldUsageHint),
+        gap,
+        _text(c.hospital, l.fieldHospital, hint: l.fieldHospitalHint),
         gap,
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
