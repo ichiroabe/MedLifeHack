@@ -82,11 +82,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get takeAt => '時刻を指定して記録';
 
   @override
-  String recorded(String name, String time) {
-    return '$name を $time に記録しました';
-  }
-
-  @override
   String get undo => '取り消す';
 
   @override
@@ -97,14 +92,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get delete => '削除';
-
-  @override
-  String get ngConfirmTitle => 'まだ投与の時間ではありません';
-
-  @override
-  String ngConfirmBody(String name, String time, String remaining) {
-    return '$name は $time まで投与NGです（あと $remaining）。それでも投与を記録しますか？';
-  }
 
   @override
   String get recordAnyway => 'それでも記録';
@@ -375,23 +362,14 @@ class AppLocalizationsJa extends AppLocalizations {
   String get importGallery => 'お薬手帳の写真を選ぶ';
 
   @override
-  String get trackMedicine => '投与OK / NGの対象にする';
+  String get trackMedicine => '投与OK / NGを判定する';
 
   @override
-  String get trackMedicineBody => 'ホームに表示し、投与を記録します。投与間隔の入力が必要です。';
-
-  @override
-  String get untrackedTitle => '対象外の薬';
-
-  @override
-  String get untrackedBody => 'スイッチを入れると、投与OK / NGの対象になります。';
-
-  @override
-  String get noTracked => '投与OK / NGの対象にする薬を、下から選んでください';
+  String get trackMedicineBody => '前回の投与からの時間で判定します。投与間隔の入力が必要です。';
 
   @override
   String get importUntrackedNote =>
-      '新しい薬は「対象外」で登録されます。対象にする薬は、取り込んだあとにホームで選べます。';
+      '新しい薬は「判定なし」で登録されます。取り込んだあとに「薬」タブで、グループに入れたり、投与OK / NGの判定を始めたりできます。';
 
   @override
   String get importQr => 'お薬手帳のQRコードを読み取る';
@@ -468,4 +446,31 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get recordAll => 'NGの薬も含めて記録';
+
+  @override
+  String get navMedicines => '薬';
+
+  @override
+  String get groups => 'グループ';
+
+  @override
+  String get groupsBody => '「記録」タブには、ここで作ったグループが並びます。1つの薬だけのグループも作れます。';
+
+  @override
+  String get medicinesBody => 'スイッチを入れた薬は、投与OK / NGを判定します（投与間隔の入力が必要です）。';
+
+  @override
+  String get noGroup => 'グループなし（記録タブに出ません）';
+
+  @override
+  String get homeNoMedicine => '「薬」タブで薬を登録し、グループを作ると、ここで投与を記録できます';
+
+  @override
+  String get homeNoGroup => '投与はグループごとに記録します。「薬」タブで「朝食後」などのグループを作ってください';
+
+  @override
+  String get openMedicines => '「薬」タブを開く';
+
+  @override
+  String get ungrouped => 'グループに入っていないため、記録できない薬があります';
 }

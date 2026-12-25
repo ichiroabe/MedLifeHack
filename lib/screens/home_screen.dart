@@ -1,29 +1,25 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:image_picker/image_picker.dart';
 
 import '../dialogs/pick_past_time.dart';
 import '../l10n/app_localizations.dart';
 import '../models/dose_group.dart';
 import '../models/medicine.dart';
 import '../services/format.dart';
-import '../services/gemini_service.dart';
 import '../services/med_store.dart';
 import '../widgets/group_card.dart';
-import '../widgets/medicine_card.dart';
-import 'group_edit_screen.dart';
-import 'medicine_edit_screen.dart';
-import 'medicine_import_screen.dart';
-import 'qr_scan_screen.dart';
-import 'settings_screen.dart';
 
-/// 薬ごとの投与 OK / NG と残り時間を出し、投与を記録する画面。
+/// グループごとに薬の投与 OK / NG と残り時間を出し、投与を記録する画面。
+///
+/// 押し間違いを避けるため、登録や編集は [MedicinesScreen] に分けている。
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key, required this.store, required this.gemini});
+  const HomeScreen({super.key, required this.store, required this.onManage});
 
   final MedStore store;
-  final GeminiService gemini;
+
+  /// 薬とグループの登録画面へ移る。
+  final VoidCallback onManage;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -43,96 +39,6 @@ class _HomeScreenState extends State<HomeScreen> {
   void dispose() {
     _timer.cancel();
     super.dispose();
-  }
-
-  void _edit([Medicine? medicine, bool? track]) => Navigator.push(
-    context,
-    MaterialPageRoute<void>(
-      builder: (_) => MedicineEditScreen(
-        store: widget.store,
-        medicine: medicine,
-        track: track,
-      ),
-    ),
-  );
-
-  /// 対象にする。間隔が未設定なら判定できないので、編集画面で入力してもらう。
-  void _track(Medicine m) {
-    if (m.intervalMinutes == null) {
-      _edit(m, true);
-    } else {
-      widget.store.saveMedicine(m.copyWith(tracked: true));
-    }
-  }
-
-  void _editGroup([DoseGroup? group]) => Navigator.push(
-    context,
-    MaterialPageRoute<void>(
-      builder: (_) => GroupEditScreen(store: widget.store, group: group),
-    ),
-  );
-
-  void _scanQr() => Navigator.push(
-    context,
-    MaterialPageRoute<void>(builder: (_) => QrScanScreen(store: widget.store)),
-  );
-
-  void _import(ImageSource source) => Navigator.push(
-    context,
-    MaterialPageRoute<void>(
-      builder: (_) => MedicineImportScreen(
-        store: widget.store,
-        gemini: widget.gemini,
-        source: source,
-      ),
-    ),
-  );
-
-  void _settings() => Navigator.push(
-    context,
-    MaterialPageRoute<void>(
-      builder: (_) => SettingsScreen(gemini: widget.gemini),
-    ),
-  );
-
-  Future<void> _takeNow(Medicine m) async {
-    final now = DateTime.now();
-    final status = widget.store.statusOf(m, now);
-    if (!status.canTake) {
-      final l = AppLocalizations.of(context);
-      final ok = await showDialog<bool>(
-        context: context,
-        builder: (context) => AlertDialog(
-          icon: const Icon(Icons.warning_amber_rounded),
-          title: Text(l.ngConfirmTitle),
-          content: Text(
-            l.ngConfirmBody(
-              m.name,
-              formatWhen(l, status.nextAllowed!, now),
-              formatRemaining(l, status.remaining),
-            ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context, true),
-              child: Text(l.recordAnyway),
-            ),
-            FilledButton(
-              onPressed: () => Navigator.pop(context, false),
-              child: Text(l.cancel),
-            ),
-          ],
-        ),
-      );
-      if (ok != true || !mounted) return;
-    }
-    _record(m.name, [m], DateTime.now());
-  }
-
-  /// 既に投与した事実の記録なので、OK / NG の確認は挟まない。
-  Future<void> _takeAt(Medicine m) async {
-    final time = await pickPastTime(context, DateTime.now());
-    if (time != null && mounted) _record(m.name, [m], time);
   }
 
   List<Medicine> _membersOf(DoseGroup g) => [
@@ -168,7 +74,7 @@ class _HomeScreenState extends State<HomeScreen> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, members),
-              child: Text(l.recordAll),
+              child: Text(rest.isEmpty ? l.recordAnyway : l.recordAll),
             ),
             if (rest.isNotEmpty)
               FilledButton(
@@ -185,22 +91,18 @@ class _HomeScreenState extends State<HomeScreen> {
       if (chosen == null || !mounted) return;
       members = chosen;
     }
-    _record(g.name, members, DateTime.now(), group: true);
+    _record(g.name, members, DateTime.now());
   }
 
+  /// 既に投与した事実の記録なので、OK / NG の確認は挟まない。
   Future<void> _takeGroupAt(DoseGroup g) async {
     final time = await pickPastTime(context, DateTime.now());
     if (time != null && mounted) {
-      _record(g.name, _membersOf(g), time, group: true);
+      _record(g.name, _membersOf(g), time);
     }
   }
 
-  void _record(
-    String name,
-    List<Medicine> medicines,
-    DateTime time, {
-    bool group = false,
-  }) {
+  void _record(String name, List<Medicine> medicines, DateTime time) {
     final l = AppLocalizations.of(context);
     final store = widget.store;
     final doses = store.recordDoses(medicines.map((m) => m.id), time);
@@ -210,11 +112,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ..showSnackBar(
         SnackBar(
           persist: false,
-          content: Text(
-            group
-                ? l.groupRecorded(name, doses.length, when)
-                : l.recorded(name, when),
-          ),
+          content: Text(l.groupRecorded(name, doses.length, when)),
           action: SnackBarAction(
             label: l.undo,
             onPressed: () => store.deleteDoses(doses.map((d) => d.id)),
@@ -226,71 +124,33 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final medicines = widget.store.medicines;
-    final tracked = medicines.where((m) => m.canEvaluate).toList();
-    final untracked = medicines.where((m) => !m.canEvaluate).toList();
+    final store = widget.store;
+    final groups = store.groups;
     final now = DateTime.now();
+    // 判定する設定なのにグループに無い薬は、記録し忘れにつながるので知らせる
+    final ungrouped = store.medicines.where(
+      (m) =>
+          m.canEvaluate && groups.every((g) => !g.medicineIds.contains(m.id)),
+    );
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('MedLifeHack'),
-        actions: [
-          if (medicines.isNotEmpty)
-            PopupMenuButton<VoidCallback>(
-              tooltip: l.addMedicine,
-              icon: const Icon(Icons.add),
-              onSelected: (action) => action(),
-              itemBuilder: (_) => [
-                PopupMenuItem(value: _edit, child: Text(l.addManually)),
-                PopupMenuItem(value: _editGroup, child: Text(l.addGroup)),
-                PopupMenuItem(value: _scanQr, child: Text(l.importQr)),
-                PopupMenuItem(
-                  value: () => _import(ImageSource.camera),
-                  child: Text(l.importCamera),
-                ),
-                PopupMenuItem(
-                  value: () => _import(ImageSource.gallery),
-                  child: Text(l.importGallery),
-                ),
-              ],
-            ),
-          IconButton(
-            onPressed: _settings,
-            tooltip: l.settings,
-            icon: const Icon(Icons.settings_outlined),
-          ),
-        ],
-      ),
-      body: medicines.isEmpty
+      appBar: AppBar(title: const Text('MedLifeHack')),
+      body: groups.isEmpty
           ? Center(
               child: Padding(
                 padding: const EdgeInsets.all(32),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(l.emptyMedicines, textAlign: TextAlign.center),
+                    Text(
+                      store.medicines.isEmpty
+                          ? l.homeNoMedicine
+                          : l.homeNoGroup,
+                      textAlign: TextAlign.center,
+                    ),
                     const SizedBox(height: 16),
-                    FilledButton.icon(
-                      onPressed: _edit,
-                      icon: const Icon(Icons.add),
-                      label: Text(l.addMedicine),
-                    ),
-                    const SizedBox(height: 8),
-                    OutlinedButton.icon(
-                      onPressed: _scanQr,
-                      icon: const Icon(Icons.qr_code_scanner),
-                      label: Text(l.importQr),
-                    ),
-                    const SizedBox(height: 8),
-                    OutlinedButton.icon(
-                      onPressed: () => _import(ImageSource.camera),
-                      icon: const Icon(Icons.photo_camera_outlined),
-                      label: Text(l.importCamera),
-                    ),
-                    const SizedBox(height: 8),
-                    OutlinedButton.icon(
-                      onPressed: () => _import(ImageSource.gallery),
-                      icon: const Icon(Icons.photo_library_outlined),
-                      label: Text(l.importGallery),
+                    FilledButton(
+                      onPressed: widget.onManage,
+                      child: Text(l.openMedicines),
                     ),
                   ],
                 ),
@@ -299,7 +159,7 @@ class _HomeScreenState extends State<HomeScreen> {
           : ListView(
               padding: const EdgeInsets.all(12),
               children: [
-                for (final g in widget.store.groups)
+                for (final g in groups)
                   GroupCard(
                     key: ValueKey(g.id),
                     name: g.name,
@@ -307,64 +167,22 @@ class _HomeScreenState extends State<HomeScreen> {
                       for (final m in _membersOf(g))
                         (
                           m,
-                          m.canEvaluate ? widget.store.statusOf(m, now) : null,
-                          widget.store.doseTimes(medicineId: m.id).firstOrNull,
+                          m.canEvaluate ? store.statusOf(m, now) : null,
+                          store.doseTimes(medicineId: m.id).firstOrNull,
                         ),
                     ],
                     now: now,
                     onTakeNow: () => _takeGroupNow(g),
                     onTakeAt: () => _takeGroupAt(g),
-                    onEdit: () => _editGroup(g),
                   ),
-                if (tracked.isEmpty)
-                  Padding(
-                    padding: const EdgeInsets.all(8),
-                    child: Text(l.noTracked),
+                if (ungrouped.isNotEmpty)
+                  ListTile(
+                    leading: const Icon(Icons.info_outline),
+                    title: Text(l.ungrouped),
+                    subtitle: Text(ungrouped.map((m) => m.name).join('、')),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: widget.onManage,
                   ),
-                for (final m in tracked)
-                  MedicineCard(
-                    key: ValueKey(m.id),
-                    medicine: m,
-                    status: widget.store.statusOf(m, now),
-                    onTakeNow: () => _takeNow(m),
-                    onTakeAt: () => _takeAt(m),
-                    onEdit: () => _edit(m),
-                  ),
-                if (untracked.isNotEmpty) ...[
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(8, 8, 8, 4),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          l.untrackedTitle,
-                          style: Theme.of(context).textTheme.titleMedium,
-                        ),
-                        Text(
-                          l.untrackedBody,
-                          style: Theme.of(context).textTheme.bodySmall,
-                        ),
-                      ],
-                    ),
-                  ),
-                  for (final m in untracked)
-                    ListTile(
-                      key: ValueKey(m.id),
-                      contentPadding: const EdgeInsets.symmetric(horizontal: 8),
-                      title: Text(m.name),
-                      subtitle: Text(
-                        [
-                          m.doseLabel,
-                          m.usage,
-                        ].where((s) => s.isNotEmpty).join(' ・ '),
-                      ),
-                      onTap: () => _edit(m),
-                      trailing: Switch(
-                        value: false,
-                        onChanged: (_) => _track(m),
-                      ),
-                    ),
-                ],
                 Padding(
                   padding: const EdgeInsets.all(8),
                   child: Text(

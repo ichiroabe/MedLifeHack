@@ -224,12 +224,6 @@ abstract class AppLocalizations {
   /// **'時刻を指定して記録'**
   String get takeAt;
 
-  /// No description provided for @recorded.
-  ///
-  /// In ja, this message translates to:
-  /// **'{name} を {time} に記録しました'**
-  String recorded(String name, String time);
-
   /// No description provided for @undo.
   ///
   /// In ja, this message translates to:
@@ -253,18 +247,6 @@ abstract class AppLocalizations {
   /// In ja, this message translates to:
   /// **'削除'**
   String get delete;
-
-  /// No description provided for @ngConfirmTitle.
-  ///
-  /// In ja, this message translates to:
-  /// **'まだ投与の時間ではありません'**
-  String get ngConfirmTitle;
-
-  /// No description provided for @ngConfirmBody.
-  ///
-  /// In ja, this message translates to:
-  /// **'{name} は {time} まで投与NGです（あと {remaining}）。それでも投与を記録しますか？'**
-  String ngConfirmBody(String name, String time, String remaining);
 
   /// No description provided for @recordAnyway.
   ///
@@ -749,37 +731,19 @@ abstract class AppLocalizations {
   /// No description provided for @trackMedicine.
   ///
   /// In ja, this message translates to:
-  /// **'投与OK / NGの対象にする'**
+  /// **'投与OK / NGを判定する'**
   String get trackMedicine;
 
   /// No description provided for @trackMedicineBody.
   ///
   /// In ja, this message translates to:
-  /// **'ホームに表示し、投与を記録します。投与間隔の入力が必要です。'**
+  /// **'前回の投与からの時間で判定します。投与間隔の入力が必要です。'**
   String get trackMedicineBody;
-
-  /// No description provided for @untrackedTitle.
-  ///
-  /// In ja, this message translates to:
-  /// **'対象外の薬'**
-  String get untrackedTitle;
-
-  /// No description provided for @untrackedBody.
-  ///
-  /// In ja, this message translates to:
-  /// **'スイッチを入れると、投与OK / NGの対象になります。'**
-  String get untrackedBody;
-
-  /// No description provided for @noTracked.
-  ///
-  /// In ja, this message translates to:
-  /// **'投与OK / NGの対象にする薬を、下から選んでください'**
-  String get noTracked;
 
   /// No description provided for @importUntrackedNote.
   ///
   /// In ja, this message translates to:
-  /// **'新しい薬は「対象外」で登録されます。対象にする薬は、取り込んだあとにホームで選べます。'**
+  /// **'新しい薬は「判定なし」で登録されます。取り込んだあとに「薬」タブで、グループに入れたり、投与OK / NGの判定を始めたりできます。'**
   String get importUntrackedNote;
 
   /// No description provided for @importQr.
@@ -919,6 +883,60 @@ abstract class AppLocalizations {
   /// In ja, this message translates to:
   /// **'NGの薬も含めて記録'**
   String get recordAll;
+
+  /// No description provided for @navMedicines.
+  ///
+  /// In ja, this message translates to:
+  /// **'薬'**
+  String get navMedicines;
+
+  /// No description provided for @groups.
+  ///
+  /// In ja, this message translates to:
+  /// **'グループ'**
+  String get groups;
+
+  /// No description provided for @groupsBody.
+  ///
+  /// In ja, this message translates to:
+  /// **'「記録」タブには、ここで作ったグループが並びます。1つの薬だけのグループも作れます。'**
+  String get groupsBody;
+
+  /// No description provided for @medicinesBody.
+  ///
+  /// In ja, this message translates to:
+  /// **'スイッチを入れた薬は、投与OK / NGを判定します（投与間隔の入力が必要です）。'**
+  String get medicinesBody;
+
+  /// No description provided for @noGroup.
+  ///
+  /// In ja, this message translates to:
+  /// **'グループなし（記録タブに出ません）'**
+  String get noGroup;
+
+  /// No description provided for @homeNoMedicine.
+  ///
+  /// In ja, this message translates to:
+  /// **'「薬」タブで薬を登録し、グループを作ると、ここで投与を記録できます'**
+  String get homeNoMedicine;
+
+  /// No description provided for @homeNoGroup.
+  ///
+  /// In ja, this message translates to:
+  /// **'投与はグループごとに記録します。「薬」タブで「朝食後」などのグループを作ってください'**
+  String get homeNoGroup;
+
+  /// No description provided for @openMedicines.
+  ///
+  /// In ja, this message translates to:
+  /// **'「薬」タブを開く'**
+  String get openMedicines;
+
+  /// No description provided for @ungrouped.
+  ///
+  /// In ja, this message translates to:
+  /// **'グループに入っていないため、記録できない薬があります'**
+  String get ungrouped;
 }
 
 class _AppLocalizationsDelegate

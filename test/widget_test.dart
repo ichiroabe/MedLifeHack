@@ -3,6 +3,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image_picker_platform_interface/image_picker_platform_interface.dart';
 import 'package:medlifehack/main.dart';
+import 'package:medlifehack/models/dose_group.dart';
 import 'package:medlifehack/models/medicine.dart';
 import 'package:medlifehack/screens/import_review_screen.dart';
 import 'package:medlifehack/services/gemini_service.dart';
@@ -33,9 +34,23 @@ void main() {
   }
 
   const med = Medicine(id: 'm', name: 'テスト薬', intervalMinutes: 360);
+  const group = DoseGroup(id: 'g', name: '頓服', medicineIds: ['m']);
+
+  /// 下のバーでタブを切り替える。
+  Future<void> tab(WidgetTester tester, String label) async {
+    await tester.tap(
+      find.descendant(
+        of: find.byType(NavigationBar),
+        matching: find.text(label),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
 
   testWidgets('薬を追加して投与を記録すると NG になり、再起動後も残る', (tester) async {
     await start(tester);
+    await tester.tap(find.text('「薬」タブを開く'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('薬を追加'));
     await tester.pumpAndSettle();
 
@@ -49,12 +64,20 @@ void main() {
     await tester.enterText(find.widgetWithText(TextFormField, '間隔（時間）'), '6');
     await tester.tap(find.text('保存'));
     await tester.pumpAndSettle();
+    // グループに入れるまでは記録できない
+    await tab(tester, '記録');
+    expect(find.textContaining('グループを作ってください'), findsOneWidget);
+    await store.saveGroup(
+      DoseGroup(id: 'g', name: '頓服', medicineIds: [store.medicines.single.id]),
+    );
+    await tester.pumpAndSettle();
     expect(find.text('投与OK'), findsOneWidget);
+    // 記録の画面に編集の入口は無い
+    expect(find.byIcon(Icons.edit_outlined), findsNothing);
 
     await tester.tap(find.text('今、投与した'));
     await tester.pumpAndSettle();
-    expect(find.text('投与NG'), findsOneWidget);
-    expect(find.text('あと 6時間'), findsOneWidget);
+    expect(find.text('投与NG  あと 6時間'), findsOneWidget);
 
     final reloaded = MedStore(prefs);
     expect(reloaded.medicines.single.name, 'テスト薬');
@@ -64,6 +87,7 @@ void main() {
   testWidgets('NG のときは確認し、キャンセルなら記録しない', (tester) async {
     await start(tester);
     await store.saveMedicine(med);
+    await store.saveGroup(group);
     store.recordDose('m', DateTime.now().subtract(const Duration(hours: 1)));
     await tester.pump();
 
@@ -124,6 +148,7 @@ void main() {
 
   testWidgets('APIキーが無ければ設定へ案内し、登録すると取り込みに進める', (tester) async {
     await start(tester);
+    await tab(tester, '薬');
     await tester.tap(find.text('お薬手帳をカメラで撮影'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('設定を開く'));
@@ -138,9 +163,10 @@ void main() {
     expect(await GeminiService().getApiKey(), 'key');
   });
 
-  testWidgets('重複は承認した項目だけ上書きし、新規は対象外で入り、後から対象にできる', (tester) async {
+  testWidgets('重複は承認した項目だけ上書きし、新規は判定なしで入り、後から判定できる', (tester) async {
     await start(tester);
     await store.saveMedicine(med);
+    await tab(tester, '薬');
     tester
         .state<NavigatorState>(find.byType(Navigator))
         .push(
@@ -176,11 +202,8 @@ void main() {
     expect(added.maxPer24h, 3);
     expect(added.tracked, isFalse);
 
-    // 対象の薬だけに OK / NG が出る
-    expect(find.text('投与OK'), findsOneWidget);
-
-    // 対象にするには間隔が必要
-    await tester.tap(find.byType(Switch));
+    // 判定するには間隔が必要
+    await tester.tap(find.byType(Switch).last);
     await tester.pumpAndSettle();
     await tester.tap(find.text('保存'));
     await tester.pump();
@@ -188,12 +211,11 @@ void main() {
     await tester.enterText(find.widgetWithText(TextFormField, '間隔（時間）'), '5');
     await tester.tap(find.text('保存'));
     await tester.pumpAndSettle();
-    expect(find.text('投与OK'), findsNWidgets(2));
-    expect(find.text('対象外の薬'), findsNothing);
+    expect(store.medicines.last.canEvaluate, isTrue);
     expect(MedStore(prefs).medicines.last.intervalMinutes, 300);
   });
 
-  testWidgets('対象から外しても記録は残り、旧版のデータは対象のまま読める', (tester) async {
+  testWidgets('旧版のデータは判定ありで読め、判定を外しても記録は残る', (tester) async {
     await start(
       tester,
       saved: {
@@ -202,18 +224,31 @@ void main() {
             '"doses":[{"id":"d","medicineId":"m","time":0}]}',
       },
     );
-    expect(find.text('投与OK'), findsOneWidget);
-    await tester.tap(find.byTooltip('薬を編集'));
-    await tester.pumpAndSettle();
+    await tab(tester, '薬');
+    expect(find.textContaining('グループなし'), findsOneWidget);
+    expect(store.medicines.single.canEvaluate, isTrue);
     await tester.tap(find.byType(Switch));
-    await tester.tap(find.text('保存'));
     await tester.pumpAndSettle();
-    expect(find.text('投与OK'), findsNothing);
+    expect(store.medicines.single.canEvaluate, isFalse);
     expect(store.doses, hasLength(1));
-    // 間隔が残っているので、スイッチだけで対象に戻せる
+    // 間隔が残っているので、スイッチだけで戻せる
     await tester.tap(find.byType(Switch));
     await tester.pumpAndSettle();
-    expect(find.text('投与OK'), findsOneWidget);
+    expect(store.medicines.single.canEvaluate, isTrue);
+  });
+
+  testWidgets('判定する薬がグループに無ければ、記録の画面で知らせる', (tester) async {
+    await start(tester);
+    await store.saveMedicine(med);
+    await store.saveMedicine(
+      const Medicine(id: 'n', name: '漏れた薬', intervalMinutes: 60),
+    );
+    await store.saveGroup(group);
+    await tester.pumpAndSettle();
+    expect(find.text('漏れた薬'), findsOneWidget);
+    await tester.tap(find.text('漏れた薬'));
+    await tester.pumpAndSettle();
+    expect(find.text('グループを作る'), findsOneWidget);
   });
 
   testWidgets('グループの薬を1タップで記録し、NG の薬は除ける', (tester) async {
@@ -225,9 +260,7 @@ void main() {
     await store.saveMedicine(
       const Medicine(id: 'x', name: '別の薬', tracked: false),
     );
-    await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('薬を追加'));
-    await tester.pumpAndSettle();
+    await tab(tester, '薬');
     await tester.tap(find.text('グループを作る'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('保存'));
@@ -240,6 +273,7 @@ void main() {
     await tester.tap(find.text('保存'));
     await tester.pumpAndSettle();
     expect(MedStore(prefs).groups.single.medicineIds, ['m', 'n']);
+    await tab(tester, '記録');
 
     // 1タップで、同じ時刻に全部を記録する
     final button = find.text('2件すべて、今、投与した');
@@ -284,6 +318,7 @@ void main() {
     ImagePickerPlatform.instance = picker;
     await start(tester);
     await GeminiService().setApiKey('key');
+    await tab(tester, '薬');
     await tester.tap(find.text('お薬手帳をカメラで撮影'));
     await tester.pumpAndSettle();
     expect(picker.calls, ['camera']);

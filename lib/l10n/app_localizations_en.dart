@@ -82,11 +82,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get takeAt => 'Record another time';
 
   @override
-  String recorded(String name, String time) {
-    return 'Recorded $name at $time';
-  }
-
-  @override
   String get undo => 'Undo';
 
   @override
@@ -97,14 +92,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get delete => 'Delete';
-
-  @override
-  String get ngConfirmTitle => 'It is not time yet';
-
-  @override
-  String ngConfirmBody(String name, String time, String remaining) {
-    return '$name should not be taken until $time ($remaining left). Record a dose anyway?';
-  }
 
   @override
   String get recordAnyway => 'Record anyway';
@@ -378,24 +365,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get importGallery => 'Choose record photos';
 
   @override
-  String get trackMedicine => 'Track OK / NG';
+  String get trackMedicine => 'Evaluate OK / NG';
 
   @override
   String get trackMedicineBody =>
-      'Show on the home screen and record doses. An interval is required.';
-
-  @override
-  String get untrackedTitle => 'Not tracked';
-
-  @override
-  String get untrackedBody => 'Turn on the switch to track OK / NG.';
-
-  @override
-  String get noTracked => 'Choose the medicines to track below';
+      'Evaluated from the time since the last dose. An interval is required.';
 
   @override
   String get importUntrackedNote =>
-      'New medicines are added as not tracked. Choose which to track on the home screen afterwards.';
+      'New medicines are added as \"Not evaluated\". Afterwards, use the Medicines tab to put them in a group or start evaluating OK / NG.';
 
   @override
   String get importQr => 'Scan medication QR code';
@@ -476,4 +454,36 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recordAll => 'Record all including NG';
+
+  @override
+  String get navMedicines => 'Medicines';
+
+  @override
+  String get groups => 'Groups';
+
+  @override
+  String get groupsBody =>
+      'The groups you create here appear on the Record tab. A group can contain a single medicine.';
+
+  @override
+  String get medicinesBody =>
+      'Turn on the switch to evaluate OK / NG (an interval is required).';
+
+  @override
+  String get noGroup => 'No group (not shown on the Record tab)';
+
+  @override
+  String get homeNoMedicine =>
+      'Add medicines and create a group on the Medicines tab to record doses here';
+
+  @override
+  String get homeNoGroup =>
+      'Doses are recorded by group. Create a group such as \"After breakfast\" on the Medicines tab';
+
+  @override
+  String get openMedicines => 'Open the Medicines tab';
+
+  @override
+  String get ungrouped =>
+      'Some medicines cannot be recorded because they are not in a group';
 }

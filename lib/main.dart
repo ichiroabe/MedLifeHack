@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'l10n/app_localizations.dart';
 import 'screens/history_screen.dart';
 import 'screens/home_screen.dart';
+import 'screens/medicines_screen.dart';
 import 'screens/stats_screen.dart';
 import 'services/gemini_service.dart';
 import 'services/med_store.dart';
@@ -69,17 +70,21 @@ class _MainShellState extends State<MainShell> {
       listenable: widget.store,
       builder: (context, _) => Scaffold(
         body: switch (_index) {
-          0 => HomeScreen(store: widget.store, gemini: widget.gemini),
+          0 => HomeScreen(
+            store: widget.store,
+            onManage: () => setState(() => _index = 3),
+          ),
           1 => HistoryScreen(store: widget.store),
-          _ => StatsScreen(store: widget.store),
+          2 => StatsScreen(store: widget.store),
+          _ => MedicinesScreen(store: widget.store, gemini: widget.gemini),
         },
         bottomNavigationBar: NavigationBar(
           selectedIndex: _index,
           onDestinationSelected: (i) => setState(() => _index = i),
           destinations: [
             NavigationDestination(
-              icon: const Icon(Icons.medication_outlined),
-              selectedIcon: const Icon(Icons.medication),
+              icon: const Icon(Icons.check_circle_outline),
+              selectedIcon: const Icon(Icons.check_circle),
               label: l.navRecord,
             ),
             NavigationDestination(
@@ -89,6 +94,11 @@ class _MainShellState extends State<MainShell> {
             NavigationDestination(
               icon: const Icon(Icons.bar_chart),
               label: l.navStats,
+            ),
+            NavigationDestination(
+              icon: const Icon(Icons.medication_outlined),
+              selectedIcon: const Icon(Icons.medication),
+              label: l.navMedicines,
             ),
           ],
         ),
