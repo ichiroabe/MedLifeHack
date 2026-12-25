@@ -216,6 +216,69 @@ void main() {
     expect(find.text('投与OK'), findsOneWidget);
   });
 
+  testWidgets('グループの薬を1タップで記録し、NG の薬は除ける', (tester) async {
+    await start(tester);
+    await store.saveMedicine(med);
+    await store.saveMedicine(
+      const Medicine(id: 'n', name: '判定なし薬', tracked: false),
+    );
+    await store.saveMedicine(
+      const Medicine(id: 'x', name: '別の薬', tracked: false),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('薬を追加'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('グループを作る'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('保存'));
+    await tester.pump();
+    expect(find.text('薬を1つ以上選んでください'), findsOneWidget);
+    await tester.tap(find.text('朝食後'));
+    await tester.tap(find.text('テスト薬'));
+    await tester.tap(find.text('判定なし薬'));
+    await tester.pump();
+    await tester.tap(find.text('保存'));
+    await tester.pumpAndSettle();
+    expect(MedStore(prefs).groups.single.medicineIds, ['m', 'n']);
+
+    // 1タップで、同じ時刻に全部を記録する
+    final button = find.text('2件すべて、今、投与した');
+    await tester.tap(button);
+    await tester.pumpAndSettle();
+    expect(store.doses.map((d) => d.medicineId).toSet(), {'m', 'n'});
+    expect(store.doses[0].time, store.doses[1].time);
+    // 取り消しもまとめて
+    await tester.tap(find.text('取り消す'));
+    await tester.pumpAndSettle();
+    expect(store.doses, isEmpty);
+
+    // NG の薬があれば確認する
+    store.recordDose('m', DateTime.now().subtract(const Duration(hours: 1)));
+    await tester.pumpAndSettle();
+    await tester.tap(button);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('キャンセル'));
+    await tester.pumpAndSettle();
+    expect(store.doses, hasLength(1));
+    await tester.tap(button);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('NGの薬を除いて記録'));
+    await tester.pumpAndSettle();
+    expect(store.doses, hasLength(2));
+    expect(store.doses.first.medicineId, 'n');
+    await tester.tap(button);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('NGの薬も含めて記録'));
+    await tester.pumpAndSettle();
+    expect(store.doses, hasLength(4));
+
+    // 薬を消すとグループからも外れ、空になったグループは消える
+    await store.deleteMedicine('m');
+    expect(store.groups.single.medicineIds, ['n']);
+    await store.deleteMedicine('n');
+    expect(store.groups, isEmpty);
+  });
+
   testWidgets('カメラと写真のどちらを選んだかに応じて起動する', (tester) async {
     final picker = _FakePicker();
     ImagePickerPlatform.instance = picker;

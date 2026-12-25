@@ -122,5 +122,19 @@
   "cameraDenied": "The camera is not available. Allow camera access for MedLifeHack in system settings.",
   "retry": "Try again",
   "reviewNoteQr": "Compare with the original record. QR code data is processed only on this device.",
-  "reviewTitle": "Review medicines"
+  "reviewTitle": "Review medicines",
+  "addGroup": "Create a group",
+  "editGroup": "Edit group",
+  "groupName": "Group name",
+  "groupPresets": "On waking,After breakfast,After lunch,After dinner,Bedtime",
+  "groupMedicines": "Medicines to record together",
+  "groupNote": "A medicine can be in several groups. Medicines marked \"Not evaluated\" can be recorded, but no OK / NG is shown.",
+  "errGroupEmpty": "Select at least one medicine",
+  "deleteGroupBody": "Medicines and dose records are kept.",
+  "notEvaluated": "Not evaluated",
+  "takeGroupNow": "Took all {count} now",
+  "groupRecorded": "Recorded {name} ({count}) at {time}",
+  "groupNgTitle": "Some medicines are not due yet",
+  "recordExceptNg": "Record all except NG",
+  "recordAll": "Record all including NG"
 }

@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 
 import '../models/dose.dart';
+import '../models/dose_group.dart';
 import '../models/medicine.dart';
 import 'dose_status.dart';
 
@@ -21,8 +22,11 @@ class MedStore extends ChangeNotifier {
   final _uuid = const Uuid();
   List<Medicine> _medicines = [];
   List<Dose> _doses = [];
+  List<DoseGroup> _groups = [];
 
   List<Medicine> get medicines => List.unmodifiable(_medicines);
+
+  List<DoseGroup> get groups => List.unmodifiable(_groups);
 
   /// 新しい順の投与記録。
   List<Dose> get doses => List.unmodifiable(_doses);
@@ -40,7 +44,13 @@ class MedStore extends ChangeNotifier {
         for (final d in json['doses'] as List)
           Dose.fromJson(d as Map<String, dynamic>),
       ];
+      final groups = [
+        // v1.3.0 以前のデータには無い
+        for (final g in json['groups'] as List? ?? const [])
+          DoseGroup.fromJson(g as Map<String, dynamic>),
+      ];
       _medicines = medicines;
+      _groups = groups;
       _doses = doses;
       _sort();
     } catch (e) {
@@ -60,6 +70,7 @@ class MedStore extends ChangeNotifier {
       jsonEncode({
         'medicines': [for (final m in _medicines) m.toJson()],
         'doses': [for (final d in _doses) d.toJson()],
+        'groups': [for (final g in _groups) g.toJson()],
       }),
     );
   }
@@ -95,14 +106,47 @@ class MedStore extends ChangeNotifier {
   Future<void> deleteMedicine(String id) {
     _medicines.removeWhere((m) => m.id == id);
     _doses.removeWhere((d) => d.medicineId == id);
+    _groups = [
+      for (final g in _groups)
+        if (g.medicineIds.any((m) => m != id))
+          DoseGroup(
+            id: g.id,
+            name: g.name,
+            medicineIds: g.medicineIds.where((m) => m != id).toList(),
+          ),
+    ];
     return _commit();
   }
 
-  Dose recordDose(String medicineId, DateTime time) {
-    final dose = Dose(id: newId(), medicineId: medicineId, time: time);
-    _doses.add(dose);
+  /// 追加または更新する。
+  Future<void> saveGroup(DoseGroup group) {
+    final i = _groups.indexWhere((g) => g.id == group.id);
+    if (i < 0) {
+      _groups.add(group);
+    } else {
+      _groups[i] = group;
+    }
+    return _commit();
+  }
+
+  /// グループだけを削除する。薬と投与記録は残る。
+  Future<void> deleteGroup(String id) {
+    _groups.removeWhere((g) => g.id == id);
+    return _commit();
+  }
+
+  Dose recordDose(String medicineId, DateTime time) =>
+      recordDoses([medicineId], time).single;
+
+  /// 複数の薬を、同じ時刻でまとめて記録する。
+  List<Dose> recordDoses(Iterable<String> medicineIds, DateTime time) {
+    final doses = [
+      for (final id in medicineIds)
+        Dose(id: newId(), medicineId: id, time: time),
+    ];
+    _doses.addAll(doses);
     _commit();
-    return dose;
+    return doses;
   }
 
   Future<void> updateDose(Dose dose) {
@@ -111,8 +155,11 @@ class MedStore extends ChangeNotifier {
     return _commit();
   }
 
-  Future<void> deleteDose(String id) {
-    _doses.removeWhere((d) => d.id == id);
+  Future<void> deleteDose(String id) => deleteDoses([id]);
+
+  Future<void> deleteDoses(Iterable<String> ids) {
+    final targets = ids.toSet();
+    _doses.removeWhere((d) => targets.contains(d.id));
     return _commit();
   }
 

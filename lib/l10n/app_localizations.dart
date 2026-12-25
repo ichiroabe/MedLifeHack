@@ -835,6 +835,90 @@ abstract class AppLocalizations {
   /// In ja, this message translates to:
   /// **'取り込む薬の確認'**
   String get reviewTitle;
+
+  /// No description provided for @addGroup.
+  ///
+  /// In ja, this message translates to:
+  /// **'グループを作る'**
+  String get addGroup;
+
+  /// No description provided for @editGroup.
+  ///
+  /// In ja, this message translates to:
+  /// **'グループを編集'**
+  String get editGroup;
+
+  /// No description provided for @groupName.
+  ///
+  /// In ja, this message translates to:
+  /// **'グループの名前'**
+  String get groupName;
+
+  /// No description provided for @groupPresets.
+  ///
+  /// In ja, this message translates to:
+  /// **'起床時,朝食後,昼食後,夕食後,就寝前'**
+  String get groupPresets;
+
+  /// No description provided for @groupMedicines.
+  ///
+  /// In ja, this message translates to:
+  /// **'まとめて記録する薬'**
+  String get groupMedicines;
+
+  /// No description provided for @groupNote.
+  ///
+  /// In ja, this message translates to:
+  /// **'1つの薬を複数のグループに入れられます。「判定なし」の薬も記録できますが、投与OK / NGは表示しません。'**
+  String get groupNote;
+
+  /// No description provided for @errGroupEmpty.
+  ///
+  /// In ja, this message translates to:
+  /// **'薬を1つ以上選んでください'**
+  String get errGroupEmpty;
+
+  /// No description provided for @deleteGroupBody.
+  ///
+  /// In ja, this message translates to:
+  /// **'薬と投与記録は残ります。'**
+  String get deleteGroupBody;
+
+  /// No description provided for @notEvaluated.
+  ///
+  /// In ja, this message translates to:
+  /// **'判定なし'**
+  String get notEvaluated;
+
+  /// No description provided for @takeGroupNow.
+  ///
+  /// In ja, this message translates to:
+  /// **'{count}件すべて、今、投与した'**
+  String takeGroupNow(int count);
+
+  /// No description provided for @groupRecorded.
+  ///
+  /// In ja, this message translates to:
+  /// **'{name}（{count}件）を {time} に記録しました'**
+  String groupRecorded(String name, int count, String time);
+
+  /// No description provided for @groupNgTitle.
+  ///
+  /// In ja, this message translates to:
+  /// **'まだ投与の時間ではない薬があります'**
+  String get groupNgTitle;
+
+  /// No description provided for @recordExceptNg.
+  ///
+  /// In ja, this message translates to:
+  /// **'NGの薬を除いて記録'**
+  String get recordExceptNg;
+
+  /// No description provided for @recordAll.
+  ///
+  /// In ja, this message translates to:
+  /// **'NGの薬も含めて記録'**
+  String get recordAll;
 }
 
 class _AppLocalizationsDelegate

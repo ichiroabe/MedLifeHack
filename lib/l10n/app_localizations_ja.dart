@@ -421,4 +421,51 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get reviewTitle => '取り込む薬の確認';
+
+  @override
+  String get addGroup => 'グループを作る';
+
+  @override
+  String get editGroup => 'グループを編集';
+
+  @override
+  String get groupName => 'グループの名前';
+
+  @override
+  String get groupPresets => '起床時,朝食後,昼食後,夕食後,就寝前';
+
+  @override
+  String get groupMedicines => 'まとめて記録する薬';
+
+  @override
+  String get groupNote =>
+      '1つの薬を複数のグループに入れられます。「判定なし」の薬も記録できますが、投与OK / NGは表示しません。';
+
+  @override
+  String get errGroupEmpty => '薬を1つ以上選んでください';
+
+  @override
+  String get deleteGroupBody => '薬と投与記録は残ります。';
+
+  @override
+  String get notEvaluated => '判定なし';
+
+  @override
+  String takeGroupNow(int count) {
+    return '$count件すべて、今、投与した';
+  }
+
+  @override
+  String groupRecorded(String name, int count, String time) {
+    return '$name（$count件）を $time に記録しました';
+  }
+
+  @override
+  String get groupNgTitle => 'まだ投与の時間ではない薬があります';
+
+  @override
+  String get recordExceptNg => 'NGの薬を除いて記録';
+
+  @override
+  String get recordAll => 'NGの薬も含めて記録';
 }

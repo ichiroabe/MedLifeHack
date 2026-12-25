@@ -428,4 +428,52 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reviewTitle => 'Review medicines';
+
+  @override
+  String get addGroup => 'Create a group';
+
+  @override
+  String get editGroup => 'Edit group';
+
+  @override
+  String get groupName => 'Group name';
+
+  @override
+  String get groupPresets =>
+      'On waking,After breakfast,After lunch,After dinner,Bedtime';
+
+  @override
+  String get groupMedicines => 'Medicines to record together';
+
+  @override
+  String get groupNote =>
+      'A medicine can be in several groups. Medicines marked \"Not evaluated\" can be recorded, but no OK / NG is shown.';
+
+  @override
+  String get errGroupEmpty => 'Select at least one medicine';
+
+  @override
+  String get deleteGroupBody => 'Medicines and dose records are kept.';
+
+  @override
+  String get notEvaluated => 'Not evaluated';
+
+  @override
+  String takeGroupNow(int count) {
+    return 'Took all $count now';
+  }
+
+  @override
+  String groupRecorded(String name, int count, String time) {
+    return 'Recorded $name ($count) at $time';
+  }
+
+  @override
+  String get groupNgTitle => 'Some medicines are not due yet';
+
+  @override
+  String get recordExceptNg => 'Record all except NG';
+
+  @override
+  String get recordAll => 'Record all including NG';
 }

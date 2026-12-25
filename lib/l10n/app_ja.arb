@@ -286,5 +286,39 @@
       }
     }
   },
-  "reviewTitle": "取り込む薬の確認"
+  "reviewTitle": "取り込む薬の確認",
+  "addGroup": "グループを作る",
+  "editGroup": "グループを編集",
+  "groupName": "グループの名前",
+  "groupPresets": "起床時,朝食後,昼食後,夕食後,就寝前",
+  "groupMedicines": "まとめて記録する薬",
+  "groupNote": "1つの薬を複数のグループに入れられます。「判定なし」の薬も記録できますが、投与OK / NGは表示しません。",
+  "errGroupEmpty": "薬を1つ以上選んでください",
+  "deleteGroupBody": "薬と投与記録は残ります。",
+  "notEvaluated": "判定なし",
+  "takeGroupNow": "{count}件すべて、今、投与した",
+  "@takeGroupNow": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groupRecorded": "{name}（{count}件）を {time} に記録しました",
+  "@groupRecorded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "groupNgTitle": "まだ投与の時間ではない薬があります",
+  "recordExceptNg": "NGの薬を除いて記録",
+  "recordAll": "NGの薬も含めて記録"
 }
