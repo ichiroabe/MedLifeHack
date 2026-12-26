@@ -11,6 +11,7 @@ class MedicineFormController {
     String doseLabel = '',
     String usage = '',
     String hospital = '',
+    String summary = '',
     int? intervalMinutes,
     int? maxPer24h,
     bool tracked = true,
@@ -18,6 +19,7 @@ class MedicineFormController {
        dose = TextEditingController(text: doseLabel),
        usage = TextEditingController(text: usage),
        hospital = TextEditingController(text: hospital),
+       summary = TextEditingController(text: summary),
        // 間隔は薬ごとに違うため、もっともらしい初期値は入れず必ず入力してもらう
        hours = TextEditingController(
          text: intervalMinutes == null ? '' : '${intervalMinutes ~/ 60}',
@@ -30,6 +32,9 @@ class MedicineFormController {
   final TextEditingController dose;
   final TextEditingController usage;
   final TextEditingController hospital;
+
+  /// 薬の概要。入力欄は編集画面にだけある。
+  final TextEditingController summary;
   final TextEditingController hours;
   final TextEditingController minutes;
   final TextEditingController max;
@@ -44,13 +49,23 @@ class MedicineFormController {
     doseLabel: dose.text.trim(),
     usage: usage.text.trim(),
     hospital: hospital.text.trim(),
+    summary: summary.text.trim(),
     intervalMinutes: intervalMinutes < 1 ? null : intervalMinutes,
     maxPer24h: int.tryParse(max.text),
     tracked: tracked.value,
   );
 
   void dispose() {
-    for (final c in [name, dose, usage, hospital, hours, minutes, max]) {
+    for (final c in [
+      name,
+      dose,
+      usage,
+      hospital,
+      summary,
+      hours,
+      minutes,
+      max,
+    ]) {
       c.dispose();
     }
     tracked.dispose();

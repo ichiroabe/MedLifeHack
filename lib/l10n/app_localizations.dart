@@ -497,7 +497,7 @@ abstract class AppLocalizations {
   /// No description provided for @aiSettingsBody.
   ///
   /// In ja, this message translates to:
-  /// **'お薬手帳の写真の読み取りに使います。使わない場合は設定不要です。'**
+  /// **'お薬手帳の写真の読み取りと、薬の概要の取り込みに使います。使わない場合は設定不要です。'**
   String get aiSettingsBody;
 
   /// No description provided for @apiKey.
@@ -961,6 +961,78 @@ abstract class AppLocalizations {
   /// In ja, this message translates to:
   /// **'処方: {name}'**
   String prescribedBy(String name);
+
+  /// No description provided for @fieldSummary.
+  ///
+  /// In ja, this message translates to:
+  /// **'薬の概要（任意）'**
+  String get fieldSummary;
+
+  /// No description provided for @askSummary.
+  ///
+  /// In ja, this message translates to:
+  /// **'薬の名前からAIで概要を取り込む'**
+  String get askSummary;
+
+  /// No description provided for @summaryAsking.
+  ///
+  /// In ja, this message translates to:
+  /// **'調べています…'**
+  String get summaryAsking;
+
+  /// No description provided for @summaryPrivacy.
+  ///
+  /// In ja, this message translates to:
+  /// **'薬の名前だけを Google の Gemini API に送ります。'**
+  String get summaryPrivacy;
+
+  /// No description provided for @summaryNote.
+  ///
+  /// In ja, this message translates to:
+  /// **'AIの内容は間違うことがあります。正確な情報は、添付文書や薬剤師に確認してください。'**
+  String get summaryNote;
+
+  /// No description provided for @summaryOverwrite.
+  ///
+  /// In ja, this message translates to:
+  /// **'今の概要は上書きされます。'**
+  String get summaryOverwrite;
+
+  /// No description provided for @summaryByAi.
+  ///
+  /// In ja, this message translates to:
+  /// **'【AIによる概要】'**
+  String get summaryByAi;
+
+  /// No description provided for @summaryCautions.
+  ///
+  /// In ja, this message translates to:
+  /// **'■ 注意点'**
+  String get summaryCautions;
+
+  /// No description provided for @summarySideEffects.
+  ///
+  /// In ja, this message translates to:
+  /// **'■ 主な副作用'**
+  String get summarySideEffects;
+
+  /// No description provided for @summaryUnknown.
+  ///
+  /// In ja, this message translates to:
+  /// **'「{name}」の概要は分かりませんでした。薬の名前が正しいか確認してください。'**
+  String summaryUnknown(String name);
+
+  /// No description provided for @summaryFailed.
+  ///
+  /// In ja, this message translates to:
+  /// **'概要を取り込めませんでした'**
+  String get summaryFailed;
+
+  /// No description provided for @aiLanguage.
+  ///
+  /// In ja, this message translates to:
+  /// **'日本語'**
+  String get aiLanguage;
 }
 
 class _AppLocalizationsDelegate

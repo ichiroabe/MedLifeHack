@@ -235,7 +235,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aiSettingsBody =>
-      'Used to read photos of your medication record. Not needed otherwise.';
+      'Used to read photos of your medication record and to get medicine summaries. Not needed otherwise.';
 
   @override
   String get apiKey => 'Gemini API key';
@@ -500,4 +500,44 @@ class AppLocalizationsEn extends AppLocalizations {
   String prescribedBy(String name) {
     return 'From: $name';
   }
+
+  @override
+  String get fieldSummary => 'About this medicine (optional)';
+
+  @override
+  String get askSummary => 'Get a summary from AI by name';
+
+  @override
+  String get summaryAsking => 'Looking up…';
+
+  @override
+  String get summaryPrivacy =>
+      'Only the medicine name is sent to the Google Gemini API. ';
+
+  @override
+  String get summaryNote =>
+      'AI can be wrong. Check the package insert or ask your pharmacist for accurate information.';
+
+  @override
+  String get summaryOverwrite => 'The current text will be overwritten.';
+
+  @override
+  String get summaryByAi => '[Summary by AI]';
+
+  @override
+  String get summaryCautions => '■ Cautions';
+
+  @override
+  String get summarySideEffects => '■ Main side effects';
+
+  @override
+  String summaryUnknown(String name) {
+    return 'No summary found for \"$name\". Check that the name is correct.';
+  }
+
+  @override
+  String get summaryFailed => 'Could not get the summary';
+
+  @override
+  String get aiLanguage => 'English';
 }

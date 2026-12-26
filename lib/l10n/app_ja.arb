@@ -166,7 +166,7 @@
   "fieldUsage": "用法（任意）",
   "fieldUsageHint": "例: 1日3回 毎食後",
   "aiSettings": "AI（Gemini）",
-  "aiSettingsBody": "お薬手帳の写真の読み取りに使います。使わない場合は設定不要です。",
+  "aiSettingsBody": "お薬手帳の写真の読み取りと、薬の概要の取り込みに使います。使わない場合は設定不要です。",
   "apiKey": "Gemini API キー",
   "apiKeyHelp": "Google AI Studio（aistudio.google.com）で取得できます。この端末内に暗号化して保存します。空にして保存すると削除されます。",
   "showKey": "キーを表示",
@@ -306,6 +306,25 @@
   "labelHospital": "処方元の病院",
   "prescribedBy": "処方: {name}",
   "@prescribedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "fieldSummary": "薬の概要（任意）",
+  "askSummary": "薬の名前からAIで概要を取り込む",
+  "summaryAsking": "調べています…",
+  "summaryPrivacy": "薬の名前だけを Google の Gemini API に送ります。",
+  "summaryNote": "AIの内容は間違うことがあります。正確な情報は、添付文書や薬剤師に確認してください。",
+  "summaryOverwrite": "今の概要は上書きされます。",
+  "summaryByAi": "【AIによる概要】",
+  "summaryCautions": "■ 注意点",
+  "summarySideEffects": "■ 主な副作用",
+  "summaryUnknown": "「{name}」の概要は分かりませんでした。薬の名前が正しいか確認してください。",
+  "summaryFailed": "概要を取り込めませんでした",
+  "aiLanguage": "日本語",
+  "@summaryUnknown": {
     "placeholders": {
       "name": {
         "type": "String"

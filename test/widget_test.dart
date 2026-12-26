@@ -1,6 +1,10 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:image_picker_platform_interface/image_picker_platform_interface.dart';
 import 'package:medlifehack/main.dart';
 import 'package:medlifehack/models/dose_group.dart';
@@ -18,6 +22,7 @@ void main() {
   Future<void> start(
     WidgetTester tester, {
     Map<String, Object> saved = const {},
+    GeminiService? gemini,
   }) async {
     tester.platformDispatcher.localesTestValue = const [Locale('ja')];
     tester.view.physicalSize = const Size(1080, 2400);
@@ -29,7 +34,7 @@ void main() {
     prefs = await SharedPreferences.getInstance();
     store = MedStore(prefs);
     await tester.pumpWidget(
-      MedLifeHackApp(store: store, gemini: GeminiService()),
+      MedLifeHackApp(store: store, gemini: gemini ?? GeminiService()),
     );
   }
 
@@ -258,6 +263,82 @@ void main() {
     expect(find.text('処方: 工業会病院 内科'), findsOneWidget);
     await tab(tester, '履歴');
     expect(find.text('工業会病院 内科'), findsOneWidget);
+  });
+
+  testWidgets('薬の名前だけを送って概要を取り込み、AIによるものと分かるように残す', (tester) async {
+    final requests = <http.Request>[];
+    var known = false;
+    await start(
+      tester,
+      gemini: GeminiService(
+        client: MockClient((request) async {
+          requests.add(request);
+          final answer = known
+              ? {'known': true, 'effect': '痛みを抑える薬です。', 'cautions': null}
+              : {'known': false};
+          return http.Response.bytes(
+            utf8.encode(
+              jsonEncode({
+                'candidates': [
+                  {
+                    'finishReason': 'STOP',
+                    'content': {
+                      'parts': [
+                        {'text': jsonEncode(answer)},
+                      ],
+                    },
+                  },
+                ],
+              }),
+            ),
+            200,
+          );
+        }),
+      ),
+    );
+    await store.saveMedicine(med.copyWith(hospital: '工業会病院'));
+    await tab(tester, '薬');
+    await tester.tap(find.text('テスト薬'));
+    await tester.pumpAndSettle();
+    final ask = find.text('薬の名前からAIで概要を取り込む');
+    await tester.ensureVisible(ask);
+
+    // キーが無ければ送らず、設定へ案内する
+    await tester.tap(ask);
+    await tester.pumpAndSettle();
+    expect(find.text('設定を開く'), findsOneWidget);
+    expect(requests, isEmpty);
+
+    await GeminiService().setApiKey('key');
+    await tester.tap(ask);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('分かりませんでした'), findsOneWidget);
+    expect(requests.single.body, contains('テスト薬'));
+    expect(requests.single.body, isNot(contains('工業会病院')));
+
+    known = true;
+    await tester.tap(ask);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('キャンセル'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('痛みを抑える'), findsNothing);
+    await tester.tap(ask);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('取り込む'));
+    await tester.pumpAndSettle();
+    // 画面の外にある欄も検証し、そこまで戻す
+    final hours = find.widgetWithText(TextFormField, '間隔（時間）');
+    await tester.enterText(hours, '');
+    await tester.ensureVisible(ask);
+    await tester.tap(find.text('保存'));
+    await tester.pumpAndSettle();
+    expect(find.text('1分以上にしてください').hitTestable(), findsOneWidget);
+    await tester.enterText(hours, '6');
+    await tester.tap(find.text('保存'));
+    await tester.pumpAndSettle();
+    final saved = MedStore(prefs).medicines.single;
+    expect(saved.summary, '【AIによる概要】\n\n痛みを抑える薬です。');
+    expect(saved.intervalMinutes, 360);
   });
 
   testWidgets('判定する薬がグループに無ければ、記録の画面で知らせる', (tester) async {

@@ -8,6 +8,7 @@ class Medicine {
     this.doseLabel = '',
     this.usage = '',
     this.hospital = '',
+    this.summary = '',
     this.tracked = true,
   });
 
@@ -29,6 +30,9 @@ class Medicine {
   /// 処方した医療機関のメモ（例: 工業会病院 内科）。表示のみに使う。
   final String hospital;
 
+  /// 薬の概要（働きや注意点）のメモ。表示のみに使う。
+  final String summary;
+
   /// 投与 OK / NG の対象にするか。
   final bool tracked;
 
@@ -44,6 +48,7 @@ class Medicine {
     String? doseLabel,
     String? usage,
     String? hospital,
+    String? summary,
     bool? tracked,
   }) => Medicine(
     id: id,
@@ -53,6 +58,7 @@ class Medicine {
     doseLabel: doseLabel ?? this.doseLabel,
     usage: usage ?? this.usage,
     hospital: hospital ?? this.hospital,
+    summary: summary ?? this.summary,
     tracked: tracked ?? this.tracked,
   );
 
@@ -64,6 +70,7 @@ class Medicine {
     'doseLabel': doseLabel,
     'usage': usage,
     'hospital': hospital,
+    'summary': summary,
     'tracked': tracked,
   };
 
@@ -76,6 +83,8 @@ class Medicine {
     usage: json['usage'] as String? ?? '',
     // v1.5.0 以前のデータには無い
     hospital: json['hospital'] as String? ?? '',
+    // v1.6.0 以前のデータには無い
+    summary: json['summary'] as String? ?? '',
     // v1.1.0 以前に登録した薬は、すべて対象だった
     tracked: json['tracked'] as bool? ?? true,
   );

@@ -30,8 +30,14 @@ class MedicinesScreen extends StatelessWidget {
       context,
       MaterialPageRoute<void>(builder: (_) => screen),
     );
-    void edit([Medicine? m, bool? track]) =>
-        open(MedicineEditScreen(store: store, medicine: m, track: track));
+    void edit([Medicine? m, bool? track]) => open(
+      MedicineEditScreen(
+        store: store,
+        gemini: gemini,
+        medicine: m,
+        track: track,
+      ),
+    );
     void editGroup([DoseGroup? g]) =>
         open(GroupEditScreen(store: store, group: g));
     void scanQr() => open(QrScanScreen(store: store));

@@ -234,7 +234,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get aiSettings => 'AI（Gemini）';
 
   @override
-  String get aiSettingsBody => 'お薬手帳の写真の読み取りに使います。使わない場合は設定不要です。';
+  String get aiSettingsBody => 'お薬手帳の写真の読み取りと、薬の概要の取り込みに使います。使わない場合は設定不要です。';
 
   @override
   String get apiKey => 'Gemini API キー';
@@ -487,4 +487,42 @@ class AppLocalizationsJa extends AppLocalizations {
   String prescribedBy(String name) {
     return '処方: $name';
   }
+
+  @override
+  String get fieldSummary => '薬の概要（任意）';
+
+  @override
+  String get askSummary => '薬の名前からAIで概要を取り込む';
+
+  @override
+  String get summaryAsking => '調べています…';
+
+  @override
+  String get summaryPrivacy => '薬の名前だけを Google の Gemini API に送ります。';
+
+  @override
+  String get summaryNote => 'AIの内容は間違うことがあります。正確な情報は、添付文書や薬剤師に確認してください。';
+
+  @override
+  String get summaryOverwrite => '今の概要は上書きされます。';
+
+  @override
+  String get summaryByAi => '【AIによる概要】';
+
+  @override
+  String get summaryCautions => '■ 注意点';
+
+  @override
+  String get summarySideEffects => '■ 主な副作用';
+
+  @override
+  String summaryUnknown(String name) {
+    return '「$name」の概要は分かりませんでした。薬の名前が正しいか確認してください。';
+  }
+
+  @override
+  String get summaryFailed => '概要を取り込めませんでした';
+
+  @override
+  String get aiLanguage => '日本語';
 }

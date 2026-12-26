@@ -66,7 +66,7 @@
   "fieldUsage": "Directions (optional)",
   "fieldUsageHint": "e.g. 3 times a day after meals",
   "aiSettings": "AI (Gemini)",
-  "aiSettingsBody": "Used to read photos of your medication record. Not needed otherwise.",
+  "aiSettingsBody": "Used to read photos of your medication record and to get medicine summaries. Not needed otherwise.",
   "apiKey": "Gemini API key",
   "apiKeyHelp": "Get one from Google AI Studio (aistudio.google.com). It is stored encrypted on this device. Save an empty value to delete it.",
   "showKey": "Show key",
@@ -143,5 +143,17 @@
   "fieldHospital": "Prescribed by (optional)",
   "fieldHospitalHint": "e.g. City Hospital, Internal Medicine",
   "labelHospital": "Prescribed by",
-  "prescribedBy": "From: {name}"
+  "prescribedBy": "From: {name}",
+  "fieldSummary": "About this medicine (optional)",
+  "askSummary": "Get a summary from AI by name",
+  "summaryAsking": "Looking up…",
+  "summaryPrivacy": "Only the medicine name is sent to the Google Gemini API. ",
+  "summaryNote": "AI can be wrong. Check the package insert or ask your pharmacist for accurate information.",
+  "summaryOverwrite": "The current text will be overwritten.",
+  "summaryByAi": "[Summary by AI]",
+  "summaryCautions": "■ Cautions",
+  "summarySideEffects": "■ Main side effects",
+  "summaryUnknown": "No summary found for \"{name}\". Check that the name is correct.",
+  "summaryFailed": "Could not get the summary",
+  "aiLanguage": "English"
 }
