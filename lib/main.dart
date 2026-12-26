@@ -72,6 +72,7 @@ class _MainShellState extends State<MainShell> {
         body: switch (_index) {
           0 => HomeScreen(
             store: widget.store,
+            gemini: widget.gemini,
             onManage: () => setState(() => _index = 3),
           ),
           1 => HistoryScreen(store: widget.store),

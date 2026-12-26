@@ -341,6 +341,29 @@ void main() {
     expect(saved.intervalMinutes, 360);
   });
 
+  testWidgets('記録の薬をタップすると、その薬の編集画面が開き、記録はされない', (tester) async {
+    await start(tester);
+    await store.saveMedicine(med);
+    await store.saveMedicine(
+      const Medicine(id: 'n', name: '二番目の薬', tracked: false),
+    );
+    await store.saveGroup(
+      const DoseGroup(id: 'g', name: '朝食後', medicineIds: ['m', 'n']),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('二番目の薬'));
+    await tester.pumpAndSettle();
+    expect(find.text('薬を編集'), findsOneWidget);
+    await tester.enterText(find.widgetWithText(TextFormField, '二番目の薬'), '直した薬');
+    await tester.tap(find.text('保存'));
+    await tester.pumpAndSettle();
+    // 保存すると記録の画面に戻る
+    expect(find.text('2件すべて、今、投与した'), findsOneWidget);
+    expect(find.text('直した薬'), findsOneWidget);
+    expect(store.medicineById('m')!.name, 'テスト薬');
+    expect(store.doses, isEmpty);
+  });
+
   testWidgets('判定する薬がグループに無ければ、記録の画面で知らせる', (tester) async {
     await start(tester);
     await store.saveMedicine(med);

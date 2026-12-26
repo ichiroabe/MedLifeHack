@@ -14,6 +14,7 @@ class GroupCard extends StatelessWidget {
     required this.now,
     required this.onTakeNow,
     required this.onTakeAt,
+    required this.onOpen,
   });
 
   final String name;
@@ -23,6 +24,9 @@ class GroupCard extends StatelessWidget {
   final DateTime now;
   final VoidCallback onTakeNow;
   final VoidCallback onTakeAt;
+
+  /// 薬をタップしたとき。
+  final ValueChanged<Medicine> onOpen;
 
   @override
   Widget build(BuildContext context) {
@@ -41,7 +45,13 @@ class GroupCard extends StatelessWidget {
             Text(name, style: Theme.of(context).textTheme.titleLarge),
             const SizedBox(height: 12),
             for (final (m, status, last) in members)
-              _Member(medicine: m, status: status, last: last, now: now),
+              _Member(
+                medicine: m,
+                status: status,
+                last: last,
+                now: now,
+                onTap: () => onOpen(m),
+              ),
             const SizedBox(height: 4),
             // NG の薬があるときは押し間違えないよう目立たせない
             if (members.any((m) => m.$2?.canTake == false))
@@ -67,12 +77,14 @@ class _Member extends StatelessWidget {
     required this.status,
     required this.last,
     required this.now,
+    required this.onTap,
   });
 
   final Medicine medicine;
   final DoseStatus? status;
   final DateTime? last;
   final DateTime now;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -102,60 +114,71 @@ class _Member extends StatelessWidget {
     final elapsed = last == null ? null : now.difference(last!);
     final max = medicine.maxPer24h;
     final small = text.bodyMedium?.copyWith(color: fg);
-    return Container(
+    return Card(
       margin: const EdgeInsets.only(bottom: 8),
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: bg,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            [
-              medicine.name,
-              medicine.doseLabel,
-            ].where((s) => s.isNotEmpty).join('  '),
-            style: text.titleMedium?.copyWith(color: fg),
-          ),
-          if (medicine.hospital.isNotEmpty)
-            Text(l.prescribedBy(medicine.hospital), style: small),
-          Row(
+      color: bg,
+      elevation: 0,
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Row(
             children: [
-              Icon(icon, color: fg, size: 20),
-              const SizedBox(width: 6),
               Expanded(
-                child: Text(
-                  label,
-                  style: text.titleLarge?.copyWith(
-                    color: fg,
-                    fontWeight: s == null ? null : FontWeight.bold,
-                  ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      [
+                        medicine.name,
+                        medicine.doseLabel,
+                      ].where((s) => s.isNotEmpty).join('  '),
+                      style: text.titleMedium?.copyWith(color: fg),
+                    ),
+                    if (medicine.hospital.isNotEmpty)
+                      Text(l.prescribedBy(medicine.hospital), style: small),
+                    Row(
+                      children: [
+                        Icon(icon, color: fg, size: 20),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: Text(
+                            label,
+                            style: text.titleLarge?.copyWith(
+                              color: fg,
+                              fontWeight: s == null ? null : FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    if (s != null && !s.canTake)
+                      Text(
+                        [
+                          l.nextAt(formatWhen(l, s.nextAllowed!, now)),
+                          if (s.reason == BlockReason.dailyLimit) l.reasonLimit,
+                        ].join('\n'),
+                        style: small,
+                      ),
+                    Text(
+                      last == null
+                          ? l.noDoseYet
+                          : [
+                              '${l.elapsedLabel} ${formatDuration(l, elapsed!.isNegative ? Duration.zero : elapsed)}'
+                                  ' (${formatWhen(l, last!, now)})',
+                              if (s != null)
+                                '${l.count24hLabel} ${max == null ? l.count24h(s.countLast24h) : l.count24hMax(s.countLast24h, max)}',
+                            ].join(' ・ '),
+                      style: small,
+                    ),
+                  ],
                 ),
               ),
+              Icon(Icons.chevron_right, color: fg),
             ],
           ),
-          if (s != null && !s.canTake)
-            Text(
-              [
-                l.nextAt(formatWhen(l, s.nextAllowed!, now)),
-                if (s.reason == BlockReason.dailyLimit) l.reasonLimit,
-              ].join('\n'),
-              style: small,
-            ),
-          Text(
-            last == null
-                ? l.noDoseYet
-                : [
-                    '${l.elapsedLabel} ${formatDuration(l, elapsed!.isNegative ? Duration.zero : elapsed)}'
-                        ' (${formatWhen(l, last!, now)})',
-                    if (s != null)
-                      '${l.count24hLabel} ${max == null ? l.count24h(s.countLast24h) : l.count24hMax(s.countLast24h, max)}',
-                  ].join(' ・ '),
-            style: small,
-          ),
-        ],
+        ),
       ),
     );
   }

@@ -7,16 +7,25 @@ import '../l10n/app_localizations.dart';
 import '../models/dose_group.dart';
 import '../models/medicine.dart';
 import '../services/format.dart';
+import '../services/gemini_service.dart';
 import '../services/med_store.dart';
 import '../widgets/group_card.dart';
+import 'medicine_edit_screen.dart';
 
 /// グループごとに薬の投与 OK / NG と残り時間を出し、投与を記録する画面。
 ///
-/// 押し間違いを避けるため、登録や編集は [MedicinesScreen] に分けている。
+/// 登録や編集は [MedicinesScreen] に分けている。薬をタップしたときだけ、
+/// その薬の編集画面を直接開く。
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key, required this.store, required this.onManage});
+  const HomeScreen({
+    super.key,
+    required this.store,
+    required this.gemini,
+    required this.onManage,
+  });
 
   final MedStore store;
+  final GeminiService gemini;
 
   /// 薬とグループの登録画面へ移る。
   final VoidCallback onManage;
@@ -40,6 +49,17 @@ class _HomeScreenState extends State<HomeScreen> {
     _timer.cancel();
     super.dispose();
   }
+
+  void _open(Medicine m) => Navigator.push(
+    context,
+    MaterialPageRoute<void>(
+      builder: (_) => MedicineEditScreen(
+        store: widget.store,
+        gemini: widget.gemini,
+        medicine: m,
+      ),
+    ),
+  );
 
   List<Medicine> _membersOf(DoseGroup g) => [
     for (final id in g.medicineIds) ?widget.store.medicineById(id),
@@ -174,6 +194,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     now: now,
                     onTakeNow: () => _takeGroupNow(g),
                     onTakeAt: () => _takeGroupAt(g),
+                    onOpen: _open,
                   ),
                 if (ungrouped.isNotEmpty)
                   ListTile(
