@@ -330,5 +330,10 @@
         "type": "String"
       }
     }
-  }
+  },
+  "appearance": "画面の明るさ",
+  "themeSystem": "自動",
+  "themeLight": "通常",
+  "themeDark": "ダーク",
+  "appearanceBody": "「自動」では、スマホ本体の設定に合わせます。"
 }

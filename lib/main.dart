@@ -9,22 +9,31 @@ import 'screens/medicines_screen.dart';
 import 'screens/stats_screen.dart';
 import 'services/gemini_service.dart';
 import 'services/med_store.dart';
+import 'services/theme_setting.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  final prefs = await SharedPreferences.getInstance();
   runApp(
     MedLifeHackApp(
-      store: MedStore(await SharedPreferences.getInstance()),
+      store: MedStore(prefs),
       gemini: GeminiService(),
+      theme: ThemeSetting(prefs),
     ),
   );
 }
 
 class MedLifeHackApp extends StatelessWidget {
-  const MedLifeHackApp({super.key, required this.store, required this.gemini});
+  const MedLifeHackApp({
+    super.key,
+    required this.store,
+    required this.gemini,
+    required this.theme,
+  });
 
   final MedStore store;
   final GeminiService gemini;
+  final ThemeSetting theme;
 
   ThemeData _theme(Brightness brightness) => ThemeData(
     colorScheme: ColorScheme.fromSeed(
@@ -34,10 +43,16 @@ class MedLifeHackApp extends StatelessWidget {
   );
 
   @override
-  Widget build(BuildContext context) => MaterialApp(
+  Widget build(BuildContext context) => ThemeSettingScope(
+    setting: theme,
+    child: Builder(builder: _app),
+  );
+
+  Widget _app(BuildContext context) => MaterialApp(
     title: 'MedLifeHack',
     theme: _theme(Brightness.light),
     darkTheme: _theme(Brightness.dark),
+    themeMode: ThemeSetting.of(context).value,
     localizationsDelegates: const [
       AppLocalizations.delegate,
       GlobalMaterialLocalizations.delegate,

@@ -525,4 +525,19 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get aiLanguage => '日本語';
+
+  @override
+  String get appearance => '画面の明るさ';
+
+  @override
+  String get themeSystem => '自動';
+
+  @override
+  String get themeLight => '通常';
+
+  @override
+  String get themeDark => 'ダーク';
+
+  @override
+  String get appearanceBody => '「自動」では、スマホ本体の設定に合わせます。';
 }

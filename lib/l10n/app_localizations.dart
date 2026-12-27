@@ -1033,6 +1033,36 @@ abstract class AppLocalizations {
   /// In ja, this message translates to:
   /// **'日本語'**
   String get aiLanguage;
+
+  /// No description provided for @appearance.
+  ///
+  /// In ja, this message translates to:
+  /// **'画面の明るさ'**
+  String get appearance;
+
+  /// No description provided for @themeSystem.
+  ///
+  /// In ja, this message translates to:
+  /// **'自動'**
+  String get themeSystem;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In ja, this message translates to:
+  /// **'通常'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In ja, this message translates to:
+  /// **'ダーク'**
+  String get themeDark;
+
+  /// No description provided for @appearanceBody.
+  ///
+  /// In ja, this message translates to:
+  /// **'「自動」では、スマホ本体の設定に合わせます。'**
+  String get appearanceBody;
 }
 
 class _AppLocalizationsDelegate

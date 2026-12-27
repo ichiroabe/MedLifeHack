@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../l10n/app_localizations.dart';
 import '../services/gemini_service.dart';
+import '../services/theme_setting.dart';
 
 /// AI (Gemini) の設定。
 class SettingsScreen extends StatefulWidget {
@@ -91,6 +92,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final text = Theme.of(context).textTheme;
+    final theme = ThemeSetting.of(context);
     const gap = SizedBox(height: 16);
     return Scaffold(
       appBar: AppBar(title: Text(l.settings)),
@@ -99,6 +101,32 @@ class _SettingsScreenState extends State<SettingsScreen> {
           : ListView(
               padding: const EdgeInsets.all(16),
               children: [
+                Text(l.appearance, style: text.titleMedium),
+                Text(l.appearanceBody, style: text.bodySmall),
+                const SizedBox(height: 8),
+                SegmentedButton<ThemeMode>(
+                  showSelectedIcon: false,
+                  segments: [
+                    ButtonSegment(
+                      value: ThemeMode.system,
+                      icon: const Icon(Icons.phone_android),
+                      label: Text(l.themeSystem),
+                    ),
+                    ButtonSegment(
+                      value: ThemeMode.light,
+                      icon: const Icon(Icons.light_mode_outlined),
+                      label: Text(l.themeLight),
+                    ),
+                    ButtonSegment(
+                      value: ThemeMode.dark,
+                      icon: const Icon(Icons.dark_mode_outlined),
+                      label: Text(l.themeDark),
+                    ),
+                  ],
+                  selected: {theme.value},
+                  onSelectionChanged: (s) => theme.select(s.single),
+                ),
+                const SizedBox(height: 32),
                 Text(l.aiSettings, style: text.titleMedium),
                 Text(l.aiSettingsBody, style: text.bodySmall),
                 gap,

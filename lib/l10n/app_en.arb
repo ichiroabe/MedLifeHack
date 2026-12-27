@@ -155,5 +155,10 @@
   "summarySideEffects": "■ Main side effects",
   "summaryUnknown": "No summary found for \"{name}\". Check that the name is correct.",
   "summaryFailed": "Could not get the summary",
-  "aiLanguage": "English"
+  "aiLanguage": "English",
+  "appearance": "Appearance",
+  "themeSystem": "Auto",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "appearanceBody": "\"Auto\" follows the device setting."
 }

@@ -13,6 +13,7 @@ import 'package:medlifehack/screens/import_review_screen.dart';
 import 'package:medlifehack/services/gemini_service.dart';
 import 'package:medlifehack/services/med_store.dart';
 import 'package:medlifehack/services/medicine_import.dart';
+import 'package:medlifehack/services/theme_setting.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -34,7 +35,11 @@ void main() {
     prefs = await SharedPreferences.getInstance();
     store = MedStore(prefs);
     await tester.pumpWidget(
-      MedLifeHackApp(store: store, gemini: gemini ?? GeminiService()),
+      MedLifeHackApp(
+        store: store,
+        gemini: gemini ?? GeminiService(),
+        theme: ThemeSetting(prefs),
+      ),
     );
   }
 
@@ -362,6 +367,34 @@ void main() {
     expect(find.text('直した薬'), findsOneWidget);
     expect(store.medicineById('m')!.name, 'テスト薬');
     expect(store.doses, isEmpty);
+  });
+
+  testWidgets('ダークモードはすぐ切り替わり、再起動後も残る', (tester) async {
+    await start(tester);
+    Brightness shown() =>
+        Theme.of(tester.element(find.byType(Scaffold).last)).brightness;
+    expect(shown(), Brightness.light);
+    // 既定では端末の設定に合わせる
+    tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
+    await tester.pumpAndSettle();
+    expect(shown(), Brightness.dark);
+
+    await tab(tester, '薬');
+    await tester.tap(find.byTooltip('設定'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('通常'));
+    await tester.pumpAndSettle();
+    expect(shown(), Brightness.light);
+    expect(ThemeSetting(prefs).value, ThemeMode.light);
+    await tester.tap(find.text('ダーク'));
+    await tester.pumpAndSettle();
+    tester.platformDispatcher.platformBrightnessTestValue = Brightness.light;
+    await tester.pumpAndSettle();
+    expect(shown(), Brightness.dark);
+    expect(ThemeSetting(prefs).value, ThemeMode.dark);
+    await tester.tap(find.text('自動'));
+    await tester.pumpAndSettle();
+    expect(shown(), Brightness.light);
   });
 
   testWidgets('判定する薬がグループに無ければ、記録の画面で知らせる', (tester) async {
