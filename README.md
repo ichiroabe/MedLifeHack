@@ -69,3 +69,7 @@ flutter run
 | `ANDROID_KEYSTORE_PASSWORD` | キーストアのパスワード |
 | `ANDROID_KEY_ALIAS` | 鍵のエイリアス |
 | `ANDROID_KEY_PASSWORD` | 鍵のパスワード |
+
+## ライセンス
+
+[GNU General Public License v3.0](LICENSE)
