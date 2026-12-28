@@ -4,6 +4,12 @@
 
 > OK / NG は、設定した間隔と上限回数による目安です。用法・用量は医師や薬剤師の指示、添付文書に従ってください。
 
+## ダウンロード
+
+[**最新版の APK をダウンロード**](https://github.com/ichiroabe/MedLifeHack/releases/latest/download/medlifehack_android.apk)（Android 7.0 以上）
+
+このリンクは、いつも最新版を指します。過去の版と変更点は [Releases](https://github.com/ichiroabe/MedLifeHack/releases) にあります。
+
 ## 機能
 
 - **記録**: グループごとに、薬の投与 OK / NG、残り時間、前回からの経過時間、直近24時間の回数を表示。1タップでまとめて記録（取り消し可）。過去の時刻を指定した記録も可能。薬をタップするとその薬の編集画面を開く
